@@ -63,8 +63,8 @@ html { scroll-behavior: smooth; }
   content: "";
   position: absolute;
   inset: 0;
-  background: url("assets/logo-white.png") center / auto 28% no-repeat;
-  opacity: .22;
+  background: url("assets/logo-white.png") right 18px bottom 18px / auto 14% no-repeat;
+  opacity: .48;
   pointer-events: none;
   z-index: 1;
 }
