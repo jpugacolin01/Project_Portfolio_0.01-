@@ -50,9 +50,6 @@ html { scroll-behavior: smooth; }
 .intro__copy { padding-top: clamp(0px, 1.3vw, 22px); min-width: 0; }
 .intro h1 { font-size: clamp(38px, 4.45vw, 76px); line-height: 1.13; font-weight: 500; letter-spacing: -.025em; }
 .intro h1 em { font-weight: inherit; }
-.intro__down { display: inline-flex; align-items: center; justify-content: flex-start; width: 48px; height: 58px; margin-top: clamp(18px, 3.5vw, 48px); text-decoration: none; }
-.intro__down svg { transition: transform .2s ease; }
-.intro__down:hover svg { transform: translateY(5px); }
 .intro__links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 10px; }
 .intro__links :is(a,button) { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; color: #44443f; text-decoration: underline; text-underline-offset: 4px; }
 .intro__links :is(a,button):hover { color: #111; }
