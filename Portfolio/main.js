@@ -220,7 +220,6 @@
       <header class="ab-hero">
         <figure class="ab-figure" data-full="${esc(p.photoFull)}" data-cap="${esc(p.name)}">
           <img class="ab-photo" src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}">
-          <img class="photo-mark" src="assets/logo-white.png" alt="">
         </figure>
         <div class="ab-hero__text">
         <div class="p-eyebrow">About</div>
