@@ -3,7 +3,6 @@
   const lock = document.getElementById("lock");
   const lockFx = document.getElementById("lock-fx");
   const lockMark = document.getElementById("lock-mark");
-  const bgFx = document.getElementById("bg-fx");
   const tiles = [...board.querySelectorAll(".tile")];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const SPRING = "cubic-bezier(.2, .9, .22, 1)";
@@ -162,44 +161,6 @@
     };
     introRAF = requestAnimationFrame(frame);
   }
-
-  /* ---------------- Ambient particle field ----------------
-     Sparse square "dust" that drifts slowly and moves aside for the cursor. */
-  (function ambient() {
-    let ctx, dots = [];
-    const mouse = { x: -9999, y: -9999 };
-    function seed() {
-      ctx = fitCanvas(bgFx);
-      const n = Math.min(110, Math.round((innerWidth * innerHeight) / 14000));
-      dots = Array.from({ length: n }, () => ({
-        x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-        vx: (Math.random() - 0.5) * 0.12, vy: -0.05 - Math.random() * 0.18,
-        s: Math.random() < 0.15 ? 2.5 : 1.5,
-        a: 0.08 + Math.random() * 0.22,
-        ox: 0, oy: 0
-      }));
-    }
-    function draw() {
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      for (const d of dots) {
-        d.x += d.vx; d.y += d.vy;
-        if (d.y < -4) { d.y = innerHeight + 4; d.x = Math.random() * innerWidth; }
-        if (d.x < -4) d.x = innerWidth + 4; else if (d.x > innerWidth + 4) d.x = -4;
-        const dx = d.x + d.ox - mouse.x, dy = d.y + d.oy - mouse.y, dist = Math.hypot(dx, dy);
-        if (dist < 140 && dist > 0.1) { const f = (1 - dist / 140) * 2.2; d.ox += (dx / dist) * f; d.oy += (dy / dist) * f; }
-        d.ox *= 0.94; d.oy *= 0.94;
-        ctx.fillStyle = `rgba(237,237,238,${d.a})`;
-        ctx.fillRect(d.x + d.ox, d.y + d.oy, d.s, d.s);
-      }
-    }
-    seed();
-    if (reduceMotion) { draw(); return; }
-    const loop = () => { if (!document.hidden) draw(); requestAnimationFrame(loop); };
-    requestAnimationFrame(loop);
-    addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-    addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
-    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(seed, 150); });
-  })();
 
   /* ---------------- Project sheet (opens out of its tile) ---------------- */
   const sheet = document.getElementById("sheet");
