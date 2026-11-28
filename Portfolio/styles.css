@@ -46,7 +46,7 @@ html { scroll-behavior: smooth; }
 :where(a, button):focus-visible { outline: 2px solid #141414; outline-offset: 5px; }
 .intro { display: grid; grid-template-columns: minmax(0, 41fr) minmax(0, 50fr); align-items: start; gap: clamp(32px, 8.5vw, 136px); padding: 10px 0 clamp(80px, 10vw, 155px); scroll-margin-top: 20px; }
 .intro__portrait { width: 100%; margin: 0; }
-.intro__portrait img { display: block; width: 100%; aspect-ratio: 4 / 5.5; object-fit: contain; object-position: center; background: #111; }
+.intro__portrait img { display: block; width: 100%; height: auto; max-height: none; object-fit: cover; }
 .intro__copy { padding-top: clamp(0px, 1.3vw, 22px); min-width: 0; }
 .intro h1 { font-size: clamp(38px, 4.45vw, 76px); line-height: 1.13; font-weight: 500; letter-spacing: -.025em; }
 .intro h1 em { font-weight: inherit; }
@@ -77,7 +77,7 @@ html { scroll-behavior: smooth; }
   .nav__link { font-size: 17px; }
   .intro { grid-template-columns: 1fr; gap: 27px; padding: 15px 0 68px; }
   .intro__portrait { max-width: 480px; }
-  .intro__portrait img { aspect-ratio: auto; max-height: 480px; object-fit: contain; }
+  .intro__portrait img { display: block; width: 100%; height: auto; max-height: none; object-fit: cover; }
   .intro__copy { max-width: 630px; padding-top: 0; }
   .intro h1 { font-size: clamp(36px, 7.5vw, 54px); }
   .board { grid-template-columns: 1fr; }
@@ -86,6 +86,14 @@ html { scroll-behavior: smooth; }
 @media (max-width: 360px) {
   .nav { width: 100%; justify-content: space-between; }
 }
+
+/* City-level location — intentionally not live geolocation. */
+.location { text-align: center; padding: clamp(12px, 2vw, 30px) 0 clamp(60px, 8vw, 110px); }
+.location__eyebrow { font-size: clamp(18px, 1.6vw, 23px); font-style: italic; margin-bottom: 18px; }
+.location h2 { font-size: clamp(36px, 4.1vw, 60px); font-weight: 500; letter-spacing: -.025em; line-height: 1.15; margin-bottom: clamp(24px, 4vw, 50px); }
+.location__map { width: min(100%, 960px); margin: 0 auto; aspect-ratio: 16 / 9; background: #d6d6d0; }
+.location__map iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 760px) { .location__map { aspect-ratio: 4 / 3; } }
 
 /* ---------- Project sheet ---------- */
 .sheet {
