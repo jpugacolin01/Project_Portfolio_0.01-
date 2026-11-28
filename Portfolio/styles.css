@@ -32,6 +32,14 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 
+.bg-fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* ---------- Intro ---------- */
 .lock {
   position: fixed; inset: 0; z-index: 50;
@@ -136,13 +144,13 @@ main {
   display: grid;
   flex: 1;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
+  align-content: start;
   gap: var(--gap);
 }
 .tile {
   position: relative;
   min-width: 0;
-  min-height: clamp(154px, 24svh, 320px);
+  aspect-ratio: 1;
   overflow: hidden;
   isolation: isolate;
   border: 1px solid var(--line-strong);
@@ -338,7 +346,6 @@ main {
     aspect-ratio: 1;
     padding-inline: clamp(16px, 3svh, 48px);
   }
-  .tile { min-height: 0; }
   .tile__title { font-size: clamp(16px, 2.8svh, 32px); }
 }
 
@@ -354,9 +361,7 @@ main {
   .board {
     flex: none;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: auto;
   }
-  .tile { min-height: 0; aspect-ratio: 1.36; }
   .tile__category { top: 6px; right: 6px; font-size: 10px; }
   .tile__label { padding: 8px; }
   .sheet__content { padding: 62px 18px 64px; }
@@ -365,7 +370,6 @@ main {
 @media (max-width: 350px) {
   .portfolio-panel { padding-inline: 12px; }
   .nav__link { padding-inline: 9px; }
-  .tile { aspect-ratio: 1.15; }
 }
 
 @media (prefers-reduced-motion: reduce) {
