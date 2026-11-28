@@ -14,19 +14,47 @@ window.PROJECTS = {
     ],
     sections: [
       {
-        title: "Mechanical and system integration",
-        text: "The cabinet packages the playfield, touchscreen, and electronics while the control system connects each playfield sensor and solenoid to the game logic.",
+        title: "Mechanical renders",
+        text: "The cabinet frame supports the playfield, display, and electronics bay.",
         shots: [
-          ["assets/pinball/electronics.jpg", "Electronics bay and PCB mounting"],
-          ["assets/pinball/system-diagram.png", "Pinball Deluxe system diagram"]
+          ["assets/pinball/assembly.jpg", "Pinball Deluxe full assembly render"],
+          ["assets/pinball/structural-frame.png", "Structural frame CAD view"],
+          ["assets/pinball/electronics.jpg", "Electronics bay and PCB close-up"]
         ]
       },
       {
-        title: "Power and control board",
-        text: "The KiCad design distributes 12 V to the solenoid drivers and integrates the 5 V supply, sensor inputs, and controller connections.",
+        title: "System diagram and schematics",
+        text: "The system connects the playfield sensors, controllers, touchscreen, and solenoid drivers.",
         shots: [
+          ["assets/pinball/system-diagram.png", "Pinball Deluxe system diagram"],
           ["assets/pinball/schematic.png", "KiCad schematic overview"],
-          ["assets/pinball/routing.png", "Four-layer PCB routing"]
+          ["assets/pinball/power-schematic.png", "Power electronics schematic"],
+          ["assets/pinball/mcu-hmi-schematic.png", "Controller and HMI schematic"],
+          ["assets/pinball/sensor-schematic.png", "Sensors and inputs schematic"],
+          ["assets/pinball/actuator-schematic.png", "Solenoid driver schematic"]
+        ]
+      },
+      {
+        title: "PCB layout and 3D renders",
+        text: "The four-layer KiCad board distributes 12 V to the solenoid drivers and integrates the 5 V supply and sensor connections.",
+        shots: [
+          ["assets/pinball/routing.png", "Four-layer PCB routing"],
+          ["assets/pinball/pcb-top.png", "Populated PCB render"],
+          ["assets/pinball/pcb-isometric.png", "Populated PCB, isometric render"]
+        ]
+      },
+      {
+        title: "Gerber layer views",
+        text: "Fabrication views show the top and bottom composites, the four copper layers, and both solder masks.",
+        shots: [
+          ["assets/pinball/gerber-top.png", "Top Gerber composite"],
+          ["assets/pinball/gerber-bottom.png", "Bottom Gerber composite"],
+          ["assets/pinball/gerber-l1.png", "Layer 1, front copper"],
+          ["assets/pinball/gerber-l2.png", "Layer 2, ground plane"],
+          ["assets/pinball/gerber-l3.png", "Layer 3, 5 V plane"],
+          ["assets/pinball/gerber-l4.png", "Layer 4, back copper"],
+          ["assets/pinball/gerber-front-mask.png", "Front solder mask"],
+          ["assets/pinball/gerber-back-mask.png", "Back solder mask"]
         ]
       }
     ]
@@ -46,6 +74,14 @@ window.PROJECTS = {
     ],
     sections: [
       {
+        title: "Assembled and exploded views",
+        text: "The CAD perspectives show how the wheel and motor assemblies, controller, and enclosure fit together.",
+        shots: [
+          ["assets/srobotics/assembly-cad.png", "Assembled robot, CAD render"],
+          ["assets/srobotics/exploded.jpg", "Exploded assembly of the self-balancing robot"]
+        ]
+      },
+      {
         title: "Electronics",
         text: "A three-sheet KiCad schematic split into power protection, control & sensors, and motor drivers. The board brings out every critical signal — encoders, I²C, motor inputs and battery sense — to labeled test points for bring-up and debugging.",
         shots: [
@@ -61,10 +97,10 @@ window.PROJECTS = {
         title: "Enclosure",
         text: "A 180 × 95 × 24 mm electronics base with a 2 mm wall, sealing groove, ten mounting bosses and a matching top panel, fully detailed in drawing AX-BE-001.",
         shots: [
-          ["assets/srobotics/exploded.jpg", "Exploded assembly of the self-balancing robot"],
           ["assets/srobotics/enclosure-bottom.jpg", "Axis electronics base — CAD"],
           ["assets/srobotics/enclosure-top.jpg", "Axis top panel — CAD"],
-          ["assets/srobotics/axis-base.jpg", "AX-BE-001 drawing with GD&T"]
+          ["assets/srobotics/axis-base.jpg", "AX-BE-001 drawing with GD&T"],
+          ["assets/srobotics/ax-base-hole-table.png", "AX-BE-001 hole table and callouts"]
         ]
       },
       {
@@ -116,6 +152,13 @@ window.PROJECTS = {
       ["Units", "Inches · ASME Y14.5"]
     ],
     sections: [
+      {
+        title: "Thermal derivation",
+        text: "The design notes trace the heat path through the thermoelectric module, interfaces, and heat sinks using a thermal-resistance model.",
+        shots: [
+          ["assets/friosync/thermal-derivation.png", "Thermoelectric cooler derivation and thermal-resistance diagram"]
+        ]
+      },
       {
         title: "Drawing package",
         text: "Each part is dimensioned from a common origin with tagged hole tables for drilling and tapping, so the set can go straight to a machine shop.",

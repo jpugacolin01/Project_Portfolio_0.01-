@@ -287,7 +287,7 @@
   const R = 20;
 
   function openSheet(tile) {
-    const p = window.PROJECTS[tile.dataset.project];
+    const p = window.PROJECTS[tile.dataset.project || tile.dataset.open];
     if (!p || openTile) return;
     openTile = tile;
     content.innerHTML = render(p);
@@ -351,12 +351,7 @@
   }
 
   tiles.forEach((t) => { if (t.dataset.project) t.addEventListener("click", () => openSheet(t)); });
-  document.querySelectorAll("[data-open]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      const t = board.querySelector(`[data-project="${btn.dataset.open}"]`);
-      if (t) openSheet(t);
-    })
-  );
+  document.querySelectorAll("[data-open]").forEach((btn) => btn.addEventListener("click", () => openSheet(btn)));
   closeBtn.addEventListener("click", closeSheet);
   addEventListener("resize", () => { if (openTile) place(sheet, targetRect()); });
 
@@ -381,11 +376,4 @@
   });
 
   document.getElementById("replay").addEventListener("click", unlock);
-
-  // Wait for the tile images so they don't fly in empty.
-  const imgs = [...board.querySelectorAll("img")];
-  Promise.race([
-    Promise.all(imgs.map((i) => (i.complete ? 1 : new Promise((r) => { i.onload = i.onerror = r; })))),
-    new Promise((r) => setTimeout(r, 1500))
-  ]).then(unlock);
 })();
