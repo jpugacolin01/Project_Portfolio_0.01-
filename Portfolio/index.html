@@ -16,97 +16,74 @@
 <body>
   <div class="portfolio-panel" id="home">
     <header class="topbar">
-      <a class="brand" href="#home" aria-label="Portfolio home">
-        <img class="brand__logo" src="assets/logo-white.png" alt="">
-        <span>JP <span class="brand__slash">/</span> ENGINEERING</span>
-      </a>
+      <a class="brand" href="#home">Jose Puga</a>
       <nav class="nav" aria-label="Primary">
-        <a class="nav__link" href="#work">Work</a>
-        <button type="button" class="nav__link" data-open="about">About</button>
-        <a class="nav__link" href="assets/Jose-Puga-Resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
-        <a class="nav__link" href="mailto:jpugacolin@gmail.com">Contact</a>
+        <a class="nav__link" href="#about">About</a>
+        <a class="nav__link" href="#work">Projects</a>
+        <a class="nav__link" href="assets/Jose-Puga-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </nav>
     </header>
     <main>
-      <section class="intro" aria-labelledby="intro-title">
-        <p class="eyebrow">DESIGN &amp; ENGINEERING PORTFOLIO</p>
-        <h1 id="intro-title"><span class="intro__name">Jose Puga</span><span class="intro__role">Mechanical Design Engineer.</span></h1>
-        <p class="intro__disciplines">Mechanical Systems / Mechatronics / Product Development</p>
-        <div class="intro__actions">
-          <a class="action action--primary" href="#work">View projects <span aria-hidden="true">↓</span></a>
-          <a class="action" href="assets/Jose-Puga-Resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
+      <section class="intro" id="about" aria-labelledby="intro-title">
+        <figure class="intro__portrait">
+          <img src="assets/about/jose.jpg" alt="Jose Puga" fetchpriority="high" decoding="async">
+        </figure>
+        <div class="intro__copy">
+          <p class="eyebrow">About me</p>
+          <h1 id="intro-title">Hi, I'm Jose.</h1>
+          <p class="intro__bio">I'm a mechanical design engineer focused on mechanical systems, mechatronics and product development.</p>
+          <div class="intro__links">
+            <button type="button" data-open="about">More about me</button>
+            <a href="https://www.linkedin.com/in/jose-puga-colin/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:jpugacolin@gmail.com">Email</a>
+          </div>
         </div>
       </section>
       <section class="work" id="work" aria-labelledby="work-title">
-        <div class="section-head"><h2 id="work-title">Selected Work</h2><span class="eyebrow">01 — 06</span></div>
+        <h2 id="work-title">My Projects</h2>
         <div class="board" id="board">
           <button class="tile" type="button" data-project="pinball">
             <span class="tile__media"><img class="tile__img" src="assets/pinball/assembly.jpg" alt="Pinball Deluxe project render" fetchpriority="high" decoding="async"></span>
             <span class="tile__label">
-              <span class="tile__category">01 / Mechatronics &amp; PCB Design</span>
-              <span class="tile__heading"><span class="tile__title">Pinball Deluxe</span><span class="tile__arrow" aria-hidden="true">↗</span></span>
-              <span class="tile__description">Tabletop pinball system with embedded controls, solenoid mechanisms and a custom four-layer PCB.</span>
+              <span class="tile__heading"><span class="tile__title">Pinball Deluxe</span></span>
             </span>
           </button>
           <button class="tile" type="button" data-project="srobotics">
             <span class="tile__media"><img class="tile__img" src="assets/srobotics/assembled.jpg" alt="sRobotics 2.0 project render" fetchpriority="auto" decoding="async"></span>
             <span class="tile__label">
-              <span class="tile__category">02 / Robotics &amp; Control Systems</span>
-              <span class="tile__heading"><span class="tile__title">sRobotics 2.0</span><span class="tile__arrow" aria-hidden="true">↗</span></span>
-              <span class="tile__description">Self-balancing robot integrating mechanical design, sensing, power electronics and dynamic modeling.</span>
+              <span class="tile__heading"><span class="tile__title">sRobotics 2.0</span></span>
             </span>
           </button>
           <button class="tile" type="button" data-project="friosync">
             <span class="tile__media"><img class="tile__img" src="assets/friosync/assembly.jpg" alt="FrioSync project render" loading="lazy" decoding="async"></span>
             <span class="tile__label">
-              <span class="tile__category">03 / Thermal Engineering</span>
-              <span class="tile__heading"><span class="tile__title">FrioSync</span><span class="tile__arrow" aria-hidden="true">↗</span></span>
-              <span class="tile__description">Thermoelectric cooler assembly, thermal analysis and manufacturing drawings.</span>
+              <span class="tile__heading"><span class="tile__title">FrioSync</span></span>
             </span>
           </button>
           <button class="tile" type="button" data-project="hlock">
             <span class="tile__media"><img class="tile__img" src="assets/hlock/render.jpg" alt="09HLock project render" loading="lazy" decoding="async"></span>
             <span class="tile__label">
-              <span class="tile__category">04 / Mechanism Design &amp; FEA</span>
-              <span class="tile__heading"><span class="tile__title">09HLock</span><span class="tile__arrow" aria-hidden="true">↗</span></span>
-              <span class="tile__description">Push-button indexing hinge with structural and fatigue simulation.</span>
+              <span class="tile__heading"><span class="tile__title">09HLock</span></span>
             </span>
           </button>
           <button class="tile" type="button" data-project="nanodex5">
             <span class="tile__media"><img class="tile__img" src="assets/nanodex5/render.jpg" alt="NanoDex5 project render" loading="lazy" decoding="async"></span>
             <span class="tile__label">
-              <span class="tile__category">05 / Robotic Manipulation</span>
-              <span class="tile__heading"><span class="tile__title">NanoDex5</span><span class="tile__arrow" aria-hidden="true">↗</span></span>
-              <span class="tile__description">Desktop robot arm concept and mechanical gripper subassembly.</span>
+              <span class="tile__heading"><span class="tile__title">NanoDex5</span></span>
             </span>
           </button>
           <button class="tile" type="button" data-project="alloywatch">
             <span class="tile__media"><img class="tile__img" src="assets/alloywatch/render-top.jpg" alt="AlloyWatch project render" loading="lazy" decoding="async"></span>
             <span class="tile__label">
-              <span class="tile__category">06 / Mechanical Design &amp; GD&amp;T</span>
-              <span class="tile__heading"><span class="tile__title">AlloyWatch</span><span class="tile__arrow" aria-hidden="true">↗</span></span>
-              <span class="tile__description">Formed sheet-metal enclosure with technical drawings and GD&amp;T.</span>
+              <span class="tile__heading"><span class="tile__title">AlloyWatch</span></span>
             </span>
           </button>
         </div>
       </section>
-      <section class="capabilities" aria-labelledby="capabilities-title">
-        <div class="section-head"><h2 id="capabilities-title">Engineering Capabilities</h2><span class="eyebrow">CORE DISCIPLINES</span></div>
-        <ul class="capabilities__grid">
-          <li>Mechanical Design</li><li>Electromechanical Integration</li>
-          <li>FEA &amp; Thermal Analysis</li><li>PCB &amp; Embedded Systems</li>
-          <li>GD&amp;T &amp; Manufacturing</li><li>Controls &amp; Robotics</li>
-        </ul>
-      </section>
     </main>
     <footer class="foot">
-      <span>© 2026 Jose Puga / Engineering Portfolio</span>
-      <span class="foot__links">
-        <button type="button" data-open="about">About</button>
-        <a href="assets/Jose-Puga-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-        <a href="https://www.linkedin.com/in/jose-puga-colin/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="mailto:jpugacolin@gmail.com">Email ↗</a>
-      </span>
+      <span>© 2026 Jose Puga</span>
+      <a href="mailto:jpugacolin@gmail.com">Contact</a>
     </footer>
   </div>
   <!-- Project sheet: expands out of the clicked tile -->
