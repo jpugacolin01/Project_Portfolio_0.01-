@@ -331,6 +331,17 @@ main {
 .lightbox p { font-family: var(--font-mono); color: var(--ink-2); font-size: 12px; text-align: center; }
 
 /* ---------- Responsive ---------- */
+@media (min-width: 701px) and (min-height: 540px) {
+  .portfolio-panel {
+    width: min(calc(100% - 2 * var(--panel-gutter)), calc(100svh - 2 * var(--panel-inset)));
+    min-height: 0;
+    aspect-ratio: 1;
+    padding-inline: clamp(16px, 3svh, 48px);
+  }
+  .tile { min-height: 0; }
+  .tile__title { font-size: clamp(16px, 2.8svh, 32px); }
+}
+
 @media (max-width: 900px) {
   .ab-job { grid-template-columns: 1fr; gap: 6px; }
   .ab-hero { grid-template-columns: 1fr; align-items: start; }
