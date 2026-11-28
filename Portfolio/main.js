@@ -4,6 +4,12 @@
   const lockFx = document.getElementById("lock-fx");
   const lockMark = document.getElementById("lock-mark");
   const tiles = [...board.querySelectorAll(".tile")];
+  const listView = document.getElementById("view-list");
+  document.getElementById("project-count").textContent = String(tiles.length).padStart(2, "0");
+  listView.addEventListener("click", () => {
+    const listActive = board.classList.toggle("board--list");
+    listView.setAttribute("aria-pressed", String(listActive));
+  });
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const SPRING = "cubic-bezier(.2, .9, .22, 1)";
   const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
