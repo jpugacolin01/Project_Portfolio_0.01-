@@ -44,75 +44,61 @@
 
   <main>
     <section class="board" id="board" aria-label="Projects">
-
-      <button class="tile tile--drawing" data-project="srobotics" style="grid-area:s">
-        <img src="assets/srobotics/axis-base-cover.jpg" alt="sRobotics 2.0 Axis Base drawing AX-BE-001 with GD&amp;T" class="tile__img">
-        <span class="tile__index">01</span>
-        <span class="tile__go" aria-hidden="true"></span>
+      <button type="button" class="tile tile--featured" data-project="pinball">
+        <img src="assets/pinball/assembly.jpg" alt="" class="tile__img" fetchpriority="high">
         <span class="tile__label">
-          <span class="tile__eyebrow">Robotics / PCB / Controls</span>
-          <span class="tile__title">sRobotics 2.0</span>
-          <span class="tile__desc">Self-balancing robot — custom ESP32-S3 control board, machined enclosure and dynamic model.</span>
+          <span class="tile__eyebrow">Mechatronics / PCB</span>
+          <span class="tile__title">Pinball Deluxe</span>
         </span>
       </button>
 
-      <button class="tile tile--light" data-project="alloywatch" style="grid-area:a">
-        <img src="assets/alloywatch/render-top.jpg" alt="AlloyWatch sheet-metal enclosure render" class="tile__img">
-        <span class="tile__index">02</span>
-        <span class="tile__go" aria-hidden="true"></span>
+      <button type="button" class="tile tile--featured" data-project="srobotics">
+        <img src="assets/srobotics/assembled.jpg" alt="" class="tile__img">
         <span class="tile__label">
-          <span class="tile__eyebrow">Sheet Metal / GD&amp;T</span>
+          <span class="tile__eyebrow">Robotics / Controls</span>
+          <span class="tile__title">sRobotics 2.0</span>
+        </span>
+      </button>
+
+      <button type="button" class="tile" data-project="alloywatch">
+        <img src="assets/alloywatch/render-top.jpg" alt="" class="tile__img">
+        <span class="tile__label">
+          <span class="tile__eyebrow">Sheet Metal</span>
           <span class="tile__title">AlloyWatch</span>
         </span>
       </button>
 
-      <button class="tile tile--light tile--split" data-project="friosync" style="grid-area:f">
-        <span class="tile__index">03</span>
-        <span class="tile__go" aria-hidden="true"></span>
+      <button type="button" class="tile" data-project="friosync">
+        <img src="assets/friosync/assembly.jpg" alt="" class="tile__img">
         <span class="tile__label">
-          <span class="tile__eyebrow">Thermal / Machining</span>
+          <span class="tile__eyebrow">Thermal Design</span>
           <span class="tile__title">FrioSync</span>
-          <span class="tile__desc">Modular thermoelectric cooler in 6061 aluminum.</span>
-        </span>
-        <img src="assets/friosync/iso-housing.jpg" alt="FrioSync thermoelectric cooler housing, isometric view" class="tile__img tile__img--contain">
-      </button>
-
-      <button class="tile tile--about" data-project="about" style="grid-area:u">
-        <img class="about__photo" src="assets/about/jose-sm.jpg" alt="Portrait of Jose Puga">
-        <span class="tile__shade"></span>
-        <img class="photo-mark" src="assets/logo-white.png" alt="">
-        <span class="about__text">
-          <span class="tile__eyebrow">About</span>
-          <span class="tile__title">Jose Puga</span>
-          <span class="about__meta">
-            <span>Mechanical Engineer</span>
-            <span>Systems Test Engineer II, KLA+</span>
-            <span>B.S. SJSU&ensp;·&ensp;M.S. Santa Clara University</span>
-          </span>
         </span>
       </button>
 
-      <button class="tile tile--light tile--nanodex" data-project="nanodex5" style="grid-area:n">
-        <img src="assets/nanodex5/render.jpg" alt="NanoDex5 desktop robot arm concept render" class="tile__img">
-        <span class="tile__index">05</span>
-        <span class="tile__go" aria-hidden="true"></span>
+      <button type="button" class="tile" data-project="hlock">
+        <img src="assets/hlock/render.jpg" alt="" class="tile__img">
         <span class="tile__label">
-          <span class="tile__status"><i></i>In development</span>
-          <span class="tile__title">NanoDex5</span>
-        </span>
-      </button>
-
-      <button class="tile tile--dark tile--render" data-project="hlock" style="grid-area:h">
-        <img src="assets/hlock/render.jpg" alt="09HLock exploded assembly render" class="tile__img">
-        <span class="tile__shade"></span>
-        <span class="tile__index">04</span>
-        <span class="tile__go" aria-hidden="true"></span>
-        <span class="tile__label">
-          <span class="tile__status"><i></i>In development</span>
+          <span class="tile__eyebrow">In Development</span>
           <span class="tile__title">09HLock</span>
         </span>
       </button>
 
+      <button type="button" class="tile" data-project="nanodex5">
+        <img src="assets/nanodex5/render.jpg" alt="" class="tile__img">
+        <span class="tile__label">
+          <span class="tile__eyebrow">In Development</span>
+          <span class="tile__title">NanoDex5</span>
+        </span>
+      </button>
+
+      <button type="button" class="tile tile--about" data-project="about">
+        <img src="assets/about/jose-sm.jpg" alt="" class="tile__img">
+        <span class="tile__label">
+          <span class="tile__eyebrow">About</span>
+          <span class="tile__title">Jose Puga</span>
+        </span>
+      </button>
     </section>
 
     <footer class="foot">

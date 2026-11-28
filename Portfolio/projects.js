@@ -1,5 +1,37 @@
 // Project content for the detail sheets. Edit text here; images live in /assets.
 window.PROJECTS = {
+  pinball: {
+    eyebrow: "Mechatronics / Mechanical Design / PCB",
+    title: "Pinball Deluxe",
+    lede: "A tabletop pinball machine that brings together a mechanical playfield, solenoid-driven mechanisms, sensor feedback, and a touchscreen interface.",
+    tags: ["KiCad", "Arduino UNO R4", "ESP32-S3", "Solenoid Drivers"],
+    cover: { src: "assets/pinball/assembly.jpg", cap: "Pinball Deluxe full assembly render" },
+    facts: [
+      ["Mechanisms", "Flippers, pop bumper, and ball return"],
+      ["Sensing", "Hall effect, optical, and inductive"],
+      ["Controls", "Arduino UNO R4 WiFi and ESP32-S3 HMI"],
+      ["PCB", "Four-layer power and control board"]
+    ],
+    sections: [
+      {
+        title: "Mechanical and system integration",
+        text: "The cabinet packages the playfield, touchscreen, and electronics while the control system connects each playfield sensor and solenoid to the game logic.",
+        shots: [
+          ["assets/pinball/electronics.jpg", "Electronics bay and PCB mounting"],
+          ["assets/pinball/system-diagram.png", "Pinball Deluxe system diagram"]
+        ]
+      },
+      {
+        title: "Power and control board",
+        text: "The KiCad design distributes 12 V to the solenoid drivers and integrates the 5 V supply, sensor inputs, and controller connections.",
+        shots: [
+          ["assets/pinball/schematic.png", "KiCad schematic overview"],
+          ["assets/pinball/routing.png", "Four-layer PCB routing"]
+        ]
+      }
+    ]
+  },
+
   srobotics: {
     eyebrow: "Robotics · PCB Design · Controls",
     title: "sRobotics 2.0",
@@ -17,6 +49,7 @@ window.PROJECTS = {
         title: "Electronics",
         text: "A three-sheet KiCad schematic split into power protection, control & sensors, and motor drivers. The board brings out every critical signal — encoders, I²C, motor inputs and battery sense — to labeled test points for bring-up and debugging.",
         shots: [
+          ["assets/srobotics/pcb-render.jpg", "AxisCB v0.1 control board render"],
           ["assets/srobotics/pcb-routing.jpg", "AxisCB v0.1 — two-layer routing"],
           ["assets/srobotics/control-sensors.jpg", "Schematic · Control & sensors"],
           ["assets/srobotics/motor-drivers.jpg", "Schematic · Motor drivers"],
@@ -28,6 +61,7 @@ window.PROJECTS = {
         title: "Enclosure",
         text: "A 180 × 95 × 24 mm electronics base with a 2 mm wall, sealing groove, ten mounting bosses and a matching top panel, fully detailed in drawing AX-BE-001.",
         shots: [
+          ["assets/srobotics/exploded.jpg", "Exploded assembly of the self-balancing robot"],
           ["assets/srobotics/enclosure-bottom.jpg", "Axis electronics base — CAD"],
           ["assets/srobotics/enclosure-top.jpg", "Axis top panel — CAD"],
           ["assets/srobotics/axis-base.jpg", "AX-BE-001 drawing with GD&T"]
@@ -86,6 +120,7 @@ window.PROJECTS = {
         title: "Drawing package",
         text: "Each part is dimensioned from a common origin with tagged hole tables for drilling and tapping, so the set can go straight to a machine shop.",
         shots: [
+          ["assets/friosync/iso-housing.jpg", "Main housing, isometric view"],
           ["assets/friosync/sheet4.jpg", "Housing · MEC-TEC-01-001-01"],
           ["assets/friosync/sheet5.jpg", "Housing hole table"],
           ["assets/friosync/sheet3.jpg", "Module frame · MEC-TEC-01-002-01"],
