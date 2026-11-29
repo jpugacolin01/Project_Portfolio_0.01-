@@ -100,6 +100,7 @@ window.PROJECTS = {
           ["assets/srobotics/enclosure-bottom.jpg", "Axis electronics base — CAD"],
           ["assets/srobotics/enclosure-top.jpg", "Axis top panel — CAD"],
           ["assets/srobotics/axis-base.jpg", "AX-BE-001 drawing with GD&T"],
+          ["assets/srobotics/axis-base-cover.jpg", "Axis base cover"],
           ["assets/srobotics/ax-base-hole-table.png", "AX-BE-001 hole table and callouts"]
         ]
       },
@@ -164,6 +165,8 @@ window.PROJECTS = {
         text: "Each part is dimensioned from a common origin with tagged hole tables for drilling and tapping, so the set can go straight to a machine shop.",
         shots: [
           ["assets/friosync/iso-housing.jpg", "Main housing, isometric view"],
+          ["assets/friosync/iso-frame.jpg", "Module frame, isometric view"],
+          ["assets/friosync/iso-plate.jpg", "Cover plate, isometric view"],
           ["assets/friosync/sheet4.jpg", "Housing · MEC-TEC-01-001-01"],
           ["assets/friosync/sheet5.jpg", "Housing hole table"],
           ["assets/friosync/sheet3.jpg", "Module frame · MEC-TEC-01-002-01"],
@@ -219,6 +222,7 @@ window.PROJECTS = {
         text: "The locking plate is keyed to the fixed housing, so it can slide along the axis but not turn. Its two lugs seat into the hub's four pockets, holding the hub at one of four 90° positions. Pressing the push button drives the plate back against the spring, the lugs clear the pockets, and the hub is free to rotate to the next position.",
         shots: [
           ["assets/hlock/rotating-hub.jpg", "Rotating hub · RH-001"],
+          ["assets/hlock/render-full.jpg", "09HLock full assembly render"],
           ["assets/hlock/locking-plate.jpg", "Locking plate · LP-001"],
           ["assets/hlock/fixed-housing.jpg", "Fixed housing · FH-001"],
           ["assets/hlock/push-button.jpg", "Push button · PB-001"]
