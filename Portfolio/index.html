@@ -5,158 +5,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jose Puga — Design Portfolio</title>
   <meta name="description" content="Mechanical, electromechanical and controls design portfolio of Jose Puga.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#dfdfd9">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <canvas class="bg-fx" id="bg-fx" aria-hidden="true"></canvas>
-
-  <!-- Intro: the logo assembles from particles, then breaks apart as the tiles fly in -->
-  <div class="lock is-gone" id="lock" aria-hidden="true">
-    <canvas class="lock__fx" id="lock-fx"></canvas>
-    <div class="lock__inner">
-      <div class="lock__mark" id="lock-mark"></div>
-      <div class="lock__word wordmark"><b>Design</b> <span>Portfolio</span></div>
-      <div class="lock__sub">Mechanical&ensp;·&ensp;Electromechanical&ensp;·&ensp;Controls</div>
-    </div>
-  </div>
-
-  <div class="portfolio-panel">
+  <div class="portfolio-panel" id="home">
     <header class="topbar">
-      <a class="brand" href="#work" aria-label="Design Portfolio home">
-        <img class="brand__logo" src="assets/logo-white.png" alt="">
-        <span class="brand__word">Jose Puga</span>
-      </a>
-      <p class="archive-label">Engineering archive</p>
-      <nav class="nav" aria-label="Primary">
-        <a class="nav__link" href="#work" aria-current="page">Work</a>
-        <button type="button" class="nav__link" data-open="about">About</button>
-        <a class="nav__link" href="mailto:jpugacolin@gmail.com">Contact</a>
-      </nav>
+      <a class="brand" href="#home">Jose Puga</a>
     </header>
-
-    <main class="archive" id="work">
-      <aside class="archive-rail" aria-label="Portfolio tools">
-        <div class="rail__identity">
-          <span class="rail__label">Portfolio</span>
-          <p>Mechanical Design<br>Mechatronics<br>Electronics</p>
+    <main>
+      <section class="intro" id="about" aria-labelledby="intro-title">
+        <figure class="intro__portrait">
+          <img src="assets/about/jose.jpg" alt="Jose Puga" fetchpriority="high" decoding="async">
+        </figure>
+        <div class="intro__copy">
+          <h1 id="intro-title">I'm a <em>mechanical design engineer</em> based in the Bay Area, designing mechanical systems and bringing <em>mechatronic ideas</em> to life.</h1>
+          <div class="intro__links">
+            <button type="button" data-open="about">More about me</button>
+            <a href="https://www.linkedin.com/in/jose-puga-colin/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:jpugacolin@gmail.com">Contact</a>
+          </div>
         </div>
-        <div class="rail__count">
-          <span class="rail__label">Projects</span>
-          <span class="rail__number" id="project-count"></span>
+      </section>
+      <section class="work" id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Recent Work</h2>
+        <div class="board" id="board">
+          <button class="tile" type="button" data-project="pinball">
+            <span class="tile__media"><img class="tile__img" src="assets/pinball/assembly.jpg" alt="Pinball Deluxe project render" fetchpriority="high" decoding="async"></span>
+            <span class="tile__label">
+              <span class="tile__heading"><span class="tile__title">Pinball Deluxe</span></span>
+            </span>
+          </button>
+          <button class="tile" type="button" data-project="srobotics">
+            <span class="tile__media"><img class="tile__img" src="assets/srobotics/assembled.jpg" alt="sRobotics 2.0 project render" fetchpriority="auto" decoding="async"></span>
+            <span class="tile__label">
+              <span class="tile__heading"><span class="tile__title">sRobotics 2.0</span></span>
+            </span>
+          </button>
+          <button class="tile" type="button" data-project="friosync">
+            <span class="tile__media"><img class="tile__img" src="assets/friosync/assembly.jpg" alt="FrioSync project render" loading="lazy" decoding="async"></span>
+            <span class="tile__label">
+              <span class="tile__heading"><span class="tile__title">FrioSync</span></span>
+            </span>
+          </button>
+          <button class="tile" type="button" data-project="hlock">
+            <span class="tile__media"><img class="tile__img" src="assets/hlock/render.jpg" alt="09HLock project render" loading="lazy" decoding="async"></span>
+            <span class="tile__label">
+              <span class="tile__heading"><span class="tile__title">09HLock</span></span>
+            </span>
+          </button>
+          <button class="tile" type="button" data-project="nanodex5">
+            <span class="tile__media"><img class="tile__img" src="assets/nanodex5/render.jpg" alt="NanoDex5 project render" loading="lazy" decoding="async"></span>
+            <span class="tile__label">
+              <span class="tile__heading"><span class="tile__title">NanoDex5</span></span>
+            </span>
+          </button>
+          <button class="tile" type="button" data-project="alloywatch">
+            <span class="tile__media"><img class="tile__img" src="assets/alloywatch/RENDER-TOP.png" alt="AlloyWatch project render" loading="lazy" decoding="async"></span>
+            <span class="tile__label">
+              <span class="tile__heading"><span class="tile__title">AlloyWatch</span></span>
+            </span>
+          </button>
         </div>
-        <button class="view-toggle" id="view-list" type="button" aria-controls="board" aria-pressed="false">List view</button>
-      </aside>
-      <div class="archive-work">
-        <h1 class="work-title" id="work-title">Selected work</h1>
-        <section class="board" id="board" aria-labelledby="work-title">
-          <button type="button" class="tile" data-project="pinball">
-            <span class="tile__header">
-              <span class="tile__index" aria-hidden="true">[01]</span>
-              <span class="tile__title">Pinball Deluxe</span>
-              <span class="tile__arrow" aria-hidden="true">↗</span>
-            </span>
-            <span class="tile__media">
-              <img src="assets/pinball/assembly.jpg" alt="" class="tile__img" fetchpriority="high">
-            </span>
-            <span class="tile__footer">
-              <span class="tile__description">Tabletop pinball mechatronics</span>
-              <span class="tile__category">PCB</span>
-            </span>
-          </button>
-
-          <button type="button" class="tile" data-project="srobotics">
-            <span class="tile__header">
-              <span class="tile__index" aria-hidden="true">[02]</span>
-              <span class="tile__title">sRobotics 2.0</span>
-              <span class="tile__arrow" aria-hidden="true">↗</span>
-            </span>
-            <span class="tile__media">
-              <img src="assets/srobotics/assembled.jpg" alt="" class="tile__img">
-            </span>
-            <span class="tile__footer">
-              <span class="tile__description">Self-balancing robot</span>
-              <span class="tile__category">Robotics</span>
-            </span>
-          </button>
-
-          <button type="button" class="tile" data-project="friosync">
-            <span class="tile__header">
-              <span class="tile__index" aria-hidden="true">[03]</span>
-              <span class="tile__title">FrioSync</span>
-              <span class="tile__arrow" aria-hidden="true">↗</span>
-            </span>
-            <span class="tile__media">
-              <img src="assets/friosync/assembly.jpg" alt="" class="tile__img">
-            </span>
-            <span class="tile__footer">
-              <span class="tile__description">Thermoelectric cooler</span>
-              <span class="tile__category">Thermal</span>
-            </span>
-          </button>
-
-          <button type="button" class="tile" data-project="alloywatch">
-            <span class="tile__header">
-              <span class="tile__index" aria-hidden="true">[04]</span>
-              <span class="tile__title">AlloyWatch</span>
-              <span class="tile__arrow" aria-hidden="true">↗</span>
-            </span>
-            <span class="tile__media">
-              <img src="assets/alloywatch/render-top.jpg" alt="" class="tile__img">
-            </span>
-            <span class="tile__footer">
-              <span class="tile__description">Formed sheet-metal enclosure</span>
-              <span class="tile__category">GD&amp;T</span>
-            </span>
-          </button>
-
-          <button type="button" class="tile" data-project="hlock">
-            <span class="tile__header">
-              <span class="tile__index" aria-hidden="true">[05]</span>
-              <span class="tile__title">09HLock</span>
-              <span class="tile__arrow" aria-hidden="true">↗</span>
-            </span>
-            <span class="tile__media">
-              <img src="assets/hlock/render.jpg" alt="" class="tile__img">
-            </span>
-            <span class="tile__footer">
-              <span class="tile__description">Push-button indexing hinge</span>
-              <span class="tile__category">Mechanisms</span>
-            </span>
-          </button>
-
-          <button type="button" class="tile" data-project="nanodex5">
-            <span class="tile__header">
-              <span class="tile__index" aria-hidden="true">[06]</span>
-              <span class="tile__title">NanoDex5</span>
-              <span class="tile__arrow" aria-hidden="true">↗</span>
-            </span>
-            <span class="tile__media">
-              <img src="assets/nanodex5/render.jpg" alt="" class="tile__img">
-            </span>
-            <span class="tile__footer">
-              <span class="tile__description">Desktop robot arm concept</span>
-              <span class="tile__category">Robotics</span>
-            </span>
-          </button>
-        </section>
-      </div>
+      </section>
+      <section class="location" id="location" aria-labelledby="location-title">
+        <p class="location__eyebrow">Current Location</p>
+        <h2 id="location-title">San Jose, California</h2>
+        <div class="location__map">
+          <iframe title="Map of San Jose, California" src="https://maps.google.com/maps?q=San%20Jose%2C%20California&amp;t=m&amp;z=10&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </section>
     </main>
-
     <footer class="foot">
-      <span>&copy; 2026 Jose Puga</span>
-      <span class="foot__links">
-        <a href="https://www.linkedin.com/in/jose-puga-colin/" target="_blank" rel="noopener">LinkedIn</a>
-        <button id="replay" type="button">Replay intro</button>
-      </span>
+      <span>© 2026 Jose Puga</span>
+      <a href="mailto:jpugacolin@gmail.com">Contact</a>
     </footer>
   </div>
-
   <!-- Project sheet: expands out of the clicked tile -->
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
     <div class="sheet__scroll">

@@ -120,7 +120,7 @@ window.PROJECTS = {
     title: "AlloyWatch",
     lede: "A formed sheet-metal base enclosure with integrated mounting tabs, ventilation slots and a fan grille — modeled for manufacture and documented with full geometric dimensioning and tolerancing.",
     tags: ["SolidWorks Sheet Metal", "Photoreal Rendering", "GD&T · ASME Y14.5-2018"],
-    cover: { src: "assets/alloywatch/render-top.jpg", cap: "Base-Enclosure-SM01 — render" },
+    cover: { src: "assets/alloywatch/RENDER-TOP.png", cap: "Base-Enclosure-SM01 — render" },
     facts: [
       ["Part", "Base-Enclosure-SM01"],
       ["Footprint", "280 × 200 mm"],
@@ -129,11 +129,14 @@ window.PROJECTS = {
     ],
     sections: [
       {
-        title: "Renders & drawing",
+        title: "Renders & assembly views",
         text: "Positional tolerances on every hole pattern are referenced to a datum framework A|B|C, with perpendicularity and profile controls on the formed flanges.",
         shots: [
-          ["assets/alloywatch/render-bottom.jpg", "Underside render"],
-          ["assets/alloywatch/gdt.jpg", "Base-Enclosure-SM01 drawing"]
+          ["assets/alloywatch/RENDER-BOTTOM.png", "Underside render"],
+          ["assets/alloywatch/Collapsed.png", "Assembled enclosure"],
+          ["assets/alloywatch/ExplodedView.png", "Exploded assembly view"],
+          ["assets/alloywatch/SectionView.png", "Enclosure section view"],
+          ["assets/alloywatch/Premium Brushed-Aluminum Electronics Enclosure Montage.png", "Brushed-aluminum enclosure render montage"]
         ]
       }
     ]
@@ -164,6 +167,8 @@ window.PROJECTS = {
         text: "Each part is dimensioned from a common origin with tagged hole tables for drilling and tapping, so the set can go straight to a machine shop.",
         shots: [
           ["assets/friosync/iso-housing.jpg", "Main housing, isometric view"],
+          ["assets/friosync/iso-frame.jpg", "Module frame, isometric view"],
+          ["assets/friosync/iso-plate.jpg", "Cover plate, isometric view"],
           ["assets/friosync/sheet4.jpg", "Housing · MEC-TEC-01-001-01"],
           ["assets/friosync/sheet5.jpg", "Housing hole table"],
           ["assets/friosync/sheet3.jpg", "Module frame · MEC-TEC-01-002-01"],
@@ -219,6 +224,7 @@ window.PROJECTS = {
         text: "The locking plate is keyed to the fixed housing, so it can slide along the axis but not turn. Its two lugs seat into the hub's four pockets, holding the hub at one of four 90° positions. Pressing the push button drives the plate back against the spring, the lugs clear the pockets, and the hub is free to rotate to the next position.",
         shots: [
           ["assets/hlock/rotating-hub.jpg", "Rotating hub · RH-001"],
+          ["assets/hlock/render-full.jpg", "09HLock full assembly render"],
           ["assets/hlock/locking-plate.jpg", "Locking plate · LP-001"],
           ["assets/hlock/fixed-housing.jpg", "Fixed housing · FH-001"],
           ["assets/hlock/push-button.jpg", "Push button · PB-001"]
