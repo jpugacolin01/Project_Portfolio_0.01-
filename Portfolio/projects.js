@@ -100,7 +100,6 @@ window.PROJECTS = {
           ["assets/srobotics/enclosure-bottom.jpg", "Axis electronics base — CAD"],
           ["assets/srobotics/enclosure-top.jpg", "Axis top panel — CAD"],
           ["assets/srobotics/axis-base.jpg", "AX-BE-001 drawing with GD&T"],
-          ["assets/srobotics/axis-base-cover.jpg", "Axis base cover"],
           ["assets/srobotics/ax-base-hole-table.png", "AX-BE-001 hole table and callouts"]
         ]
       },
