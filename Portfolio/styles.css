@@ -59,6 +59,7 @@ html { scroll-behavior: smooth; }
 .tile { min-width: 0; display: grid; align-content: start; gap: 12px; text-align: left; }
 .tile__media { position: relative; isolation: isolate; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #d6d6d0; }
 .tile__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: grayscale(100%); transition: opacity .2s ease; }
+.tile[data-project="hlock"] .tile__img { filter: grayscale(100%) brightness(.88); }
 .tile__media::after {
   content: "";
   position: absolute;

@@ -211,7 +211,7 @@ window.PROJECTS = {
     title: "09HLock",
     lede: "A compact push-button indexing lock: a rotating hub with an angled socket arm that locks in 90° steps and releases at the press of a button. Four machined 6061-T6 parts and a return spring, each documented in its own dimensioned drawing.",
     tags: ["SolidWorks", "Mechanism Design", "ANSYS Mechanical", "Fatigue Analysis", "Aluminum 6061-T6", "Third-Angle Drawings", "Design Review"],
-    cover: { src: "assets/hlock/render.jpg", cap: "09HLock — exploded assembly view" },
+    cover: { src: "assets/hlock/CompleteAssembly.png", cap: "09HLock assembled hinge render" },
     facts: [
       ["Parts", "4 machined + return spring"],
       ["Indexing", "4 positions · 90° apart"],
@@ -223,8 +223,10 @@ window.PROJECTS = {
         title: "How it works",
         text: "The locking plate is keyed to the fixed housing, so it can slide along the axis but not turn. Its two lugs seat into the hub's four pockets, holding the hub at one of four 90° positions. Pressing the push button drives the plate back against the spring, the lugs clear the pockets, and the hub is free to rotate to the next position.",
         shots: [
+          ["assets/hlock/exploded mechanism with three screws.png", "Exploded hinge render"],
+          ["assets/hlock/SWRENDER.PNG", "Exploded hinge in SolidWorks"],
+          ["assets/hlock/SWRENDER2.png", "Assembled hinge in SolidWorks"],
           ["assets/hlock/rotating-hub.jpg", "Rotating hub · RH-001"],
-          ["assets/hlock/render-full.jpg", "09HLock full assembly render"],
           ["assets/hlock/locking-plate.jpg", "Locking plate · LP-001"],
           ["assets/hlock/fixed-housing.jpg", "Fixed housing · FH-001"],
           ["assets/hlock/push-button.jpg", "Push button · PB-001"]
