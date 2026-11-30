@@ -133,6 +133,7 @@ html { scroll-behavior: smooth; }
 }
 
 .p-cover { border-radius: 0; overflow: hidden; background: var(--paper-2); margin-bottom: 40px; cursor: zoom-in; border: 1px solid rgba(0,0,0,.06); }
+.p-video { display: block; width: 100%; max-height: 640px; background: #111; }
 .p-cover img { width: 100%; max-height: 640px; object-fit: contain; margin: 0 auto; }
 
 .p-facts {

@@ -72,6 +72,14 @@
         <div class="p-tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
       </header>
       <figure class="p-cover" data-full="${esc(p.cover.src)}" data-cap="${esc(p.cover.cap)}"><img src="${esc(p.cover.src)}" alt="${esc(p.cover.cap)}"></figure>
+      ${p.video ? `
+        <section class="p-section">
+          <h3 id="project-video-title">${esc(p.video.title)}</h3>
+          <video class="p-video" controls playsinline preload="none" poster="${esc(p.cover.src)}" aria-labelledby="project-video-title">
+            <source src="${esc(p.video.src)}" type="video/mp4">
+            <a href="${esc(p.video.src)}">Download the video</a>
+          </video>
+        </section>` : ""}
       <dl class="p-facts">${p.facts.map(([k, v]) => `<div class="p-fact"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       ${p.sections.map((s) => `
         <section class="p-section">

@@ -143,6 +143,7 @@ window.PROJECTS = {
   },
 
   friosync: {
+    video: { src: "assets/friosync/thermoelectric_cooler_3D.mp4", title: "FrioSync 3D walkthrough" },
     eyebrow: "Thermal Design · Precision Machining",
     title: "FrioSync",
     lede: "A freelance design taken from concept to manufacturing handoff: a modular thermoelectric cooler built from machined 6061 aluminum, with packaging for the thermoelectric modules, heat-transfer interfaces and mounts, and a complete production drawing package.",
