@@ -199,7 +199,7 @@ folder.
 
 ## Tab icon (favicon)
 
-- Still icon: `public/favicon.svg` (the J logo as a white outline on a black
+- Still icon: `public/favicon.svg` (the J logo as a black outline on a white
   tile), with `favicon.png` and `apple-touch-icon.png` as fallbacks. They are
   linked in `index.html`.
 - Animation: `src/favicon.js`, started from `main.jsx`. While the tab is in

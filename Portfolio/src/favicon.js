@@ -20,7 +20,9 @@ import LOGO from './data/logoOutline.js'
 
 const PIXELS = 64 // size of the icon we draw, in real pixels
 const FRAMES_PER_SECOND = 20
-const CORNER = 104 // rounding of the black tile, in the logo's 512 box
+const CORNER = 104 // rounding of the tile, in the logo's 512 box
+const TILE = '#fff' // tile colour
+const INK = '#000' // colour of the outline and pixels
 
 // The loop, in seconds.
 const DRAW = 1.7 // outline draws on
@@ -53,8 +55,8 @@ export default function startFavicon() {
     ctx.setTransform(PIXELS / LOGO.size, 0, 0, PIXELS / LOGO.size, 0, 0)
     ctx.clearRect(0, 0, LOGO.size, LOGO.size)
 
-    // black rounded tile
-    ctx.fillStyle = '#000'
+    // white rounded tile
+    ctx.fillStyle = TILE
     ctx.beginPath()
     ctx.moveTo(CORNER, 0)
     ctx.arcTo(LOGO.size, 0, LOGO.size, LOGO.size, CORNER)
@@ -65,7 +67,7 @@ export default function startFavicon() {
 
     // the outline, shown only as far as it has been drawn
     if (drawn > 0) {
-      ctx.strokeStyle = '#fff'
+      ctx.strokeStyle = INK
       ctx.lineWidth = LOGO.stroke
       ctx.lineJoin = 'round'
       ctx.setLineDash([LOGO.length, LOGO.length])
@@ -74,7 +76,7 @@ export default function startFavicon() {
     }
 
     // the loose pixels, one after another
-    ctx.fillStyle = '#fff'
+    ctx.fillStyle = INK
     LOGO.pixels.forEach(([x, y, width, height], i) => {
       const delay = (i / LOGO.pixels.length) * SETTLE * 0.5
       const arrived = easeOut(clamp((time - SETTLE_AT - delay) / (SETTLE * 0.5)))
