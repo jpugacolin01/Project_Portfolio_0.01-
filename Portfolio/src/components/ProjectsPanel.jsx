@@ -1,0 +1,192 @@
+import { useState } from 'react'
+import { asset } from '../data/asset.js'
+import { PARTS, PROJECTS } from '../data/projects.js'
+import useImageRatios from '../hooks/useImageRatios.js'
+import useMediaQuery from '../hooks/useMediaQuery.js'
+import SectionHeading from './SectionHeading.jsx'
+
+/*
+  The Projects section. Pick a project on the left; its five parts
+  (Description, Design requirements & analysis, CAD model, Simulations,
+  PCB design) are tabs on the right. A part a project has nothing for is
+  left out. Everything comes from data/projects.js.
+
+  Changing project or tab remounts the content (the `key` below), which
+  replays its entrance animation.
+*/
+export default function ProjectsPanel() {
+  const [projectId, setProjectId] = useState(PROJECTS[0].id)
+  const [partKey, setPartKey] = useState('description')
+
+  const project = PROJECTS.find((p) => p.id === projectId)
+  const parts = PARTS.filter((part) => project[part.key])
+  const part = parts.find((p) => p.key === partKey) ?? parts[0] // undefined when a project has no content yet
+
+  function pickProject(id) {
+    setProjectId(id)
+    setPartKey('description')
+  }
+
+  return (
+    <section id="projects" className="relative z-10 min-h-[100svh] scroll-mt-20 px-4 py-24 lg:px-12 lg:py-32">
+      <SectionHeading number="03" title="Projects" />
+
+      <div className="grid gap-4 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
+        {/* Project list */}
+        <ul data-reveal="rise" className="glass flex gap-1 overflow-x-auto p-2 lg:sticky lg:top-28 lg:flex-col">
+          {PROJECTS.map((item) => (
+            <li key={item.id} className="shrink-0">
+              <button
+                type="button"
+                aria-pressed={item.id === projectId}
+                onClick={() => pickProject(item.id)}
+                className={`flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl px-4 text-left text-lg font-medium whitespace-nowrap transition-colors duration-300 ${
+                  item.id === projectId ? 'bg-ink text-page' : 'hover:bg-white/10'
+                }`}
+              >
+                {item.name}
+                {item.status && <span className="font-mono text-xs opacity-80">{item.status}</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        {/* The chosen project */}
+        <article data-reveal="rise" style={{ '--i': 1 }} className="glass overflow-hidden">
+          <header className="p-6 pb-5 lg:p-8 lg:pb-6">
+            <div key={project.id} className="animate-swap">
+              <h3 className="display text-[clamp(2.25rem,5vw,4rem)]">{project.name}</h3>
+              {project.subtitle && (
+                <p className="mt-2 text-[clamp(1.125rem,1.8vw,1.5rem)] font-medium text-soft">{project.subtitle}</p>
+              )}
+            </div>
+            <ul className="mt-4 flex flex-wrap gap-2 empty:hidden">
+              {project.tags.map((tag) => (
+                <li key={tag} className="rounded-md border border-white/25 px-2.5 py-1 font-mono text-xs">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </header>
+
+          {!part && (
+            <p key={project.id} className="animate-swap border-t border-white/15 p-6 text-soft lg:p-8">
+              Details for this project are to be added.
+            </p>
+          )}
+
+          {/* The five parts, as tabs */}
+          {part && <div role="tablist" aria-label={`${project.name}: parts`} className="flex gap-1 overflow-x-auto border-y border-white/15 px-4 py-2 lg:px-6">
+            {parts.map((item, i) => (
+              <button
+                key={item.key}
+                type="button"
+                role="tab"
+                aria-selected={item.key === part.key}
+                onClick={() => setPartKey(item.key)}
+                className={`flex h-11 shrink-0 items-center gap-2 rounded-lg px-3.5 text-[15px] whitespace-nowrap transition-colors duration-300 ${
+                  item.key === part.key ? 'bg-white/15 font-bold' : 'text-soft hover:bg-white/10'
+                }`}
+              >
+                <span className="font-mono text-xs opacity-70">{String(i + 1).padStart(2, '0')}</span>
+                {item.label}
+              </button>
+            ))}
+          </div>}
+
+          {part && (
+            <div key={`${project.id}-${part.key}`} role="tabpanel" className="animate-swap p-6 lg:p-8">
+              <Part partKey={part.key} data={project[part.key]} />
+            </div>
+          )}
+        </article>
+      </div>
+    </section>
+  )
+}
+
+/* One part of a project: text, an optional spec list, then its pictures. */
+function Part({ partKey, data }) {
+  return (
+    <div className="flex flex-col gap-7">
+      {data.text && <p className="max-w-[68ch] text-lg leading-normal">{data.text}</p>}
+
+      {data.specs && (
+        <dl className="grid gap-x-8 gap-y-4 border-t border-white/15 pt-5 sm:grid-cols-2 xl:grid-cols-4">
+          {data.specs.map(([term, detail]) => (
+            <div key={term}>
+              <dt className="label">{term}</dt>
+              <dd className="mt-1 font-medium">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {partKey === 'pcb' ? (
+        // PCB design runs in order: schematics, then routing, then the 3D view.
+        <>
+          <Shots title="Schematics" shots={data.schematics} />
+          <Shots title="Routing" shots={data.routing} />
+          <Shots title="3D view" shots={data.view3d} />
+        </>
+      ) : (
+        <Shots shots={data.shots} />
+      )}
+    </div>
+  )
+}
+
+/* Roughly how tall a caption is, as a share of the column width. */
+const CAPTION = 0.1
+
+/*
+  Split pictures into columns without leaving gaps. Each picture goes into
+  whichever column is shortest so far (the left one on a tie), so a tall
+  picture gets two or three short ones beside it, and pictures of the same
+  shape still read left to right, row by row.
+*/
+function pack(shots, ratios, count) {
+  const columns = Array.from({ length: count }, () => ({ height: 0, items: [] }))
+  shots.forEach((shot, i) => {
+    const shortest = columns.reduce((a, b) => (b.height < a.height ? b : a))
+    shortest.items.push({ shot, ratio: ratios[i], order: i })
+    shortest.height += ratios[i] + CAPTION
+  })
+  return columns
+}
+
+/* Pictures with captions. Each opens full size in a new tab. */
+function Shots({ title, shots }) {
+  const wide = useMediaQuery('(min-width: 640px)')
+  const ratios = useImageRatios((shots ?? []).map(([file]) => asset(file)))
+  if (!shots?.length) return null
+
+  const columns = ratios ? pack(shots, ratios, wide && shots.length > 1 ? 2 : 1) : []
+  return (
+    <div>
+      {title && <h4 className="label mb-3">{title}</h4>}
+      {/* Empty until the picture shapes are known; that takes a moment at most. */}
+      <div className="flex items-start gap-4">
+        {columns.map((column, c) => (
+          <ul key={c} className="flex min-w-0 flex-1 flex-col gap-4">
+            {column.items.map(({ shot: [file, caption], ratio, order }) => (
+              <li key={file} className="animate-swap" style={{ '--i': order + 1 }}>
+                <a href={asset(file)} target="_blank" rel="noopener" data-cursor="Open" className="group block">
+                  <span className="block overflow-hidden rounded-xl border border-white/15 bg-white">
+                    <img
+                      src={asset(file)}
+                      alt={caption}
+                      style={{ aspectRatio: 1 / ratio }}
+                      className="w-full transition-transform duration-700 ease-[var(--ease-flow)] group-hover:scale-[1.03]"
+                    />
+                  </span>
+                  <span className="mt-2 block text-sm text-soft">{caption}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  )
+}

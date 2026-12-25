@@ -1,0 +1,35 @@
+/* Small line icons. Each takes a className for sizing, e.g. "size-4". */
+
+const base = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.6,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+}
+
+export const ChevronDown = (props) => (
+  <svg {...base} {...props}>
+    <path d="M6 9l6 6 6-6" />
+  </svg>
+)
+
+export const ArrowRight = (props) => (
+  <svg {...base} {...props}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+)
+
+export const ArrowUp = (props) => (
+  <svg {...base} {...props}>
+    <path d="M12 19V5M6 11l6-6 6 6" />
+  </svg>
+)
+
+export const Check = (props) => (
+  <svg {...base} {...props}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </svg>
+)
