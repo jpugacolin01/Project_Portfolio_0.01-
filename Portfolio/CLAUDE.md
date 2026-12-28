@@ -63,6 +63,7 @@ src/
     sanJoseMap.js            generated map paths (city limits, bay, roads) for LocationMap
     logoOutline.js           generated outline of the J logo, for the animated tab icon
     asset.js                 asset('file'): address of a file in /public
+    lockedPart.js            opens a project part that needs an access code
   three/
     modelScene.js            loads and draws the 3D model
   hooks/
@@ -81,6 +82,7 @@ src/
     AboutPanel.jsx           About me section
     LocationMap.jsx          "Current location": line map of San Jose, under About me
     ProjectsPanel.jsx        Projects section: project list and part tabs
+    LockedPart.jsx           access code form for a locked part
     ui/CustomCursor.jsx, ui/BackToTop.jsx, ui/icons.jsx
 public/
   model/model.json, model.bin   the 3D model
@@ -130,7 +132,7 @@ missing, so those tabs do not show:
 - 09HLock: PCB design (none exists)
 - AlloyWatch: Simulations, PCB design
 - Pinball Deluxe: Design requirements & analysis, Simulations
-- NEL-Plant: Design requirements & analysis, Simulations, PCB design
+- NEL-Plant: Design requirements & analysis, Simulations
 - PCB Clamp: Simulations; PCB design (none exists)
 - Every project except PCB Clamp: Manufacturing drawings
 - QuBo: everything (only its name and subtitle are known)
@@ -139,6 +141,21 @@ Unresolved in the 09HLock text (left out of the site until Jose confirms):
 the applied torque (81.35 N·m on the old site, 80 lbf·ft on the resume),
 the 381 MPa peak stress and 1.77 safety factor, and whether the hub has
 two or four positions.
+
+## Locked parts
+
+NEL-Plant's PCB design asks for an access code. Its text and pictures are in
+one encrypted file, `public/projects/nelplant/pcb.locked`; `projects.js`
+only holds the file's name.
+
+- The repository is public. Never commit the code, or the unencrypted
+  pictures or text. Ask Jose for the code.
+- To change the content, put `part.json` and its pictures in a folder outside
+  the repository and run
+  `PART_CODE=... node scripts/lock-part.mjs <folder> public/projects/nelplant/pcb.locked`.
+  The source files are in the project's `ECAD/NelPlant_SMD_P2` folder.
+- A short code can be guessed by a program that tries them all. Use a longer
+  one for anything that must stay private.
 
 ## Design tokens (`src/index.css`)
 

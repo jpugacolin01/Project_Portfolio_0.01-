@@ -3,7 +3,9 @@ import { asset } from '../data/asset.js'
 import { PARTS, PROJECTS } from '../data/projects.js'
 import useImageRatios from '../hooks/useImageRatios.js'
 import useMediaQuery from '../hooks/useMediaQuery.js'
+import LockedPart from './LockedPart.jsx'
 import SectionHeading from './SectionHeading.jsx'
+import { Lock } from './ui/icons.jsx'
 
 /*
   The Projects section. Pick a project on the left; its parts
@@ -90,13 +92,18 @@ export default function ProjectsPanel() {
               >
                 <span className="font-mono text-xs opacity-70">{String(i + 1).padStart(2, '0')}</span>
                 {item.label}
+                {project[item.key].locked && <Lock className="size-4" />}
               </button>
             ))}
           </div>}
 
           {part && (
             <div key={`${project.id}-${part.key}`} role="tabpanel" className="animate-swap p-6 lg:p-8">
-              <Part partKey={part.key} data={project[part.key]} />
+              {project[part.key].locked ? (
+                <LockedPart file={project[part.key].locked}>{(data) => <Part partKey={part.key} data={data} />}</LockedPart>
+              ) : (
+                <Part partKey={part.key} data={project[part.key]} />
+              )}
             </div>
           )}
         </article>

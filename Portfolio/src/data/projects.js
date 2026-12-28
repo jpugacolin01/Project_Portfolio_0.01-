@@ -13,6 +13,9 @@
 
   Leave a part as `null` when a project has nothing for it yet: its tab is
   then left out. Pictures are [file in /public, caption].
+
+  A part can also be `{ locked: 'file in /public' }`: the page then asks for
+  an access code. The file is made with scripts/lock-part.mjs.
 */
 export const PARTS = [
   { key: 'description', label: 'Description' },
@@ -175,22 +178,25 @@ export const PROJECTS = [
     id: 'nelplant',
     name: 'NEL-Plant',
     subtitle: 'Plant Inspection System',
-    status: 'In development',
-    tags: ['SolidWorks', '2020 extrusion', 'Raspberry Pi 4B', 'Nucleo-64', 'NEMA 17'],
+    status: 'PCB prototyping',
+    tags: ['SolidWorks', 'KiCad', '2020 extrusion', 'Raspberry Pi 4B', 'Nucleo-64', 'NEMA 17'],
     description: {
-      text: 'An enclosed station for inspecting and watering a plant: a 2020 extrusion frame with clear panels, a lead-screw camera axis across the top, a pump and water reservoir, and an electronics enclosure.',
-      shots: [['projects/nelplant/render.jpg', 'NEL-Plant, rendered assembly']],
+      text: 'An enclosed gantry station for inspecting and watering plants. A lead-screw axis carries a camera and two rain bars over a planter, inside a 2020 extrusion frame with clear panels and a hinged door. The electronics, pump and water tank mount on the outside. The mechanical design is complete at revision C; the custom control board is now being prototyped.',
+      shots: [
+        ['projects/nelplant/render.jpg', 'NEL-Plant RevC, door closed'],
+        ['projects/nelplant/render-open.jpg', 'NEL-Plant RevC, door open'],
+      ],
     },
     requirements: null,
     cad: {
-      text: 'The full SolidWorks assembly: frame, panels and door, the camera axis with its TR8x8 lead screw and MGN12 rail, the reservoir and pump, and the electronics enclosure with its mounting tray.',
+      text: 'The full RevC SolidWorks assembly: frame, panels and a hinged door with magnetic catches; the gantry with its TR8x8 lead screw and MGN12 rail; the rain bars and tubing; and the side pod that holds the Raspberry Pi, Nucleo and pump above a slim water tank.',
       shots: [
-        ['projects/nelplant/exploded.jpg', 'Exploded view, drawn from the CAD assembly'],
-        ['projects/nelplant/assembled.jpg', 'Assembled view, drawn from the CAD assembly'],
+        ['projects/nelplant/exploded.jpg', 'RevC exploded view, drawn from the CAD assembly'],
+        ['projects/nelplant/assembled.jpg', 'RevC assembled view, drawn from the CAD assembly'],
       ],
     },
     simulations: null,
-    pcb: null,
+    pcb: { locked: 'projects/nelplant/pcb.locked' },
   },
   {
     id: 'pcbclamp',
