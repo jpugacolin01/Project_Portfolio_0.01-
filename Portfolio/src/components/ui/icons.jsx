@@ -16,6 +16,24 @@ export const ChevronDown = (props) => (
   </svg>
 )
 
+export const ChevronLeft = (props) => (
+  <svg {...base} {...props}>
+    <path d="M15 6l-6 6 6 6" />
+  </svg>
+)
+
+export const ChevronRight = (props) => (
+  <svg {...base} {...props}>
+    <path d="M9 6l6 6-6 6" />
+  </svg>
+)
+
+export const Close = (props) => (
+  <svg {...base} {...props}>
+    <path d="M6 6l12 12M18 6L6 18" />
+  </svg>
+)
+
 export const ArrowRight = (props) => (
   <svg {...base} {...props}>
     <path d="M5 12h14M13 6l6 6-6 6" />

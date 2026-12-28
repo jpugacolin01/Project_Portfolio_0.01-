@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { asset } from '../data/asset.js'
 import { PARTS, PROJECTS } from '../data/projects.js'
 import useImageRatios from '../hooks/useImageRatios.js'
 import useMediaQuery from '../hooks/useMediaQuery.js'
+import ImageViewer from './ImageViewer.jsx'
 import LockedPart from './LockedPart.jsx'
 import SectionHeading from './SectionHeading.jsx'
 import { Lock } from './ui/icons.jsx'
@@ -162,10 +163,34 @@ function pack(shots, ratios, count) {
   return columns
 }
 
-/* Pictures with captions. Each opens full size in a new tab. */
+/* Pictures with captions. A click opens the picture in the viewer, over the page. */
 function Shots({ title, shots }) {
   const wide = useMediaQuery('(min-width: 640px)')
   const ratios = useImageRatios((shots ?? []).map(([file]) => asset(file)))
+  const [open, setOpen] = useState(null) // which picture the viewer started with, or null when it is closed
+  const listRef = useRef(null)
+  const lastViewed = useRef(null) // the picture on show when the viewer closed
+
+  const getThumb = useCallback((index) => listRef.current?.querySelector(`[data-shot="${index}"]`), [])
+  const closeViewer = useCallback((index) => {
+    lastViewed.current = index
+    setOpen(null)
+  }, [])
+
+  // Once the viewer is gone, focus goes to the picture that was showing.
+  useEffect(() => {
+    if (open !== null || lastViewed.current === null) return
+    getThumb(lastViewed.current)?.focus({ preventScroll: true })
+    lastViewed.current = null
+  }, [open, getThumb])
+
+  // Ctrl, Shift or middle click still open the file in a tab, as links do.
+  function openViewer(event, index) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    setOpen(index)
+  }
+
   if (!shots?.length) return null
 
   const columns = ratios ? pack(shots, ratios, wide && shots.length > 1 ? 2 : 1) : []
@@ -173,12 +198,19 @@ function Shots({ title, shots }) {
     <div>
       {title && <h4 className="label mb-3">{title}</h4>}
       {/* Empty until the picture shapes are known; that takes a moment at most. */}
-      <div className="flex items-start gap-4">
+      <div ref={listRef} className="flex items-start gap-4">
         {columns.map((column, c) => (
           <ul key={c} className="flex min-w-0 flex-1 flex-col gap-4">
             {column.items.map(({ shot: [file, caption], ratio, order }) => (
               <li key={file} className="animate-swap" style={{ '--i': Math.min(order + 1, 10) }}>
-                <a href={asset(file)} target="_blank" rel="noopener" data-cursor="Open" className="group block">
+                <a
+                  href={asset(file)}
+                  onClick={(event) => openViewer(event, order)}
+                  aria-haspopup="dialog"
+                  data-shot={order}
+                  data-cursor="View"
+                  className="group block"
+                >
                   <span className="block overflow-hidden rounded-xl border border-white/15 bg-white">
                     <img
                       src={asset(file)}
@@ -194,6 +226,8 @@ function Shots({ title, shots }) {
           </ul>
         ))}
       </div>
+
+      {open !== null && <ImageViewer shots={shots} start={open} getThumb={getThumb} onClose={closeViewer} />}
     </div>
   )
 }

@@ -82,6 +82,7 @@ src/
     AboutPanel.jsx           About me section
     LocationMap.jsx          "Current location": line map of San Jose, under About me
     ProjectsPanel.jsx        Projects section: project list and part tabs
+    ImageViewer.jsx          project pictures, large, over the page (zoom, next, close)
     LockedPart.jsx           access code form for a locked part
     ui/CustomCursor.jsx, ui/BackToTop.jsx, ui/icons.jsx
 public/
@@ -124,17 +125,22 @@ the base plate drops, and the long bolts pull out of the output side.
 
 ## Project content
 
-Text and pictures for sRobotics 2.0, 09HLock and AlloyWatch come from the
+sRobotics 2.5 replaced sRobotics 2.0 in December 2026. Its pictures and
+drawings (SR25-01 to SR25-11) are drawn from the CAD model; the hand notes
+and the AxisCB v0.1 board are from 2.0. The enclosure is not built yet, and
+the simulations are estimates: keep the text saying so until it is tested.
+
+Text and pictures for the sRobotics notes and board, 09HLock and AlloyWatch come from the
 previous site (`Portfolio/projects.js` and `Portfolio/assets/`). Still
 missing, so those tabs do not show:
 
-- sRobotics 2.0: Simulations
+- sRobotics 2.5: its own PCB design (the tab shows the 2.0 board)
 - 09HLock: PCB design (none exists)
 - AlloyWatch: Simulations, PCB design
 - Pinball Deluxe: Design requirements & analysis, Simulations
 - NEL-Plant: Design requirements & analysis, Simulations
 - PCB Clamp: Simulations; PCB design (none exists)
-- Every project except PCB Clamp and NEL-Plant: Manufacturing drawings
+- Pinball Deluxe, AlloyWatch and QuBo: Manufacturing drawings
 - QuBo: everything (only its name and subtitle are known)
 
 Unresolved in the 09HLock text (left out of the site until Jose confirms):
