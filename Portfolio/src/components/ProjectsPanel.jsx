@@ -6,9 +6,9 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
 import SectionHeading from './SectionHeading.jsx'
 
 /*
-  The Projects section. Pick a project on the left; its five parts
-  (Description, Design requirements & analysis, CAD model, Simulations,
-  PCB design) are tabs on the right. A part a project has nothing for is
+  The Projects section. Pick a project on the left; its parts
+  (Description, Design requirements & analysis, CAD model, Manufacturing
+  drawings, Simulations, PCB design) are tabs on the right. A part a project has nothing for is
   left out. Everything comes from data/projects.js.
 
   Changing project or tab remounts the content (the `key` below), which
@@ -75,7 +75,7 @@ export default function ProjectsPanel() {
             </p>
           )}
 
-          {/* The five parts, as tabs */}
+          {/* The parts, as tabs */}
           {part && <div role="tablist" aria-label={`${project.name}: parts`} className="flex gap-1 overflow-x-auto border-y border-white/15 px-4 py-2 lg:px-6">
             {parts.map((item, i) => (
               <button

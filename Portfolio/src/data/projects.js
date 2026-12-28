@@ -1,10 +1,11 @@
 /*
-  The projects. Every project uses the same five parts, in this order:
+  The projects. Every project uses the same parts, in this order:
 
     description    what it is, in a paragraph
     requirements   Design requirements & analysis: text, a short spec list,
                    pictures
     cad            CAD model: text, pictures
+    drawings       Manufacturing drawings: text, one picture per part drawing
     simulations    text, pictures
     pcb            PCB design: text, then schematics, routing and 3D view
 
@@ -17,6 +18,7 @@ export const PARTS = [
   { key: 'description', label: 'Description' },
   { key: 'requirements', label: 'Design requirements & analysis' },
   { key: 'cad', label: 'CAD model' },
+  { key: 'drawings', label: 'Manufacturing drawings' },
   { key: 'simulations', label: 'Simulations' },
   { key: 'pcb', label: 'PCB design' },
 ]
@@ -222,6 +224,18 @@ export const PROJECTS = [
         ['projects/pcbclamp/sections.jpg', 'Sections and details, sheet 3'],
         ['projects/pcbclamp/steps-1-4.jpg', 'Assembly steps 1 to 4, sheet 4'],
         ['projects/pcbclamp/steps-5-8.jpg', 'Assembly steps 5 to 8, sheet 5'],
+      ],
+    },
+    drawings: {
+      text: 'One drawing for each part that is printed or cut, with material, print settings, quantity and tolerances. Fits that matter are called out on their own: the pivot bosses and bores, the finger grooves, and the clearances for M3 screws and nuts. Open a drawing to see it full size.',
+      shots: [
+        ['projects/pcbclamp/part-base.jpg', 'PCB-CLAMP-01, base, 1 off'],
+        ['projects/pcbclamp/part-upright.jpg', 'PCB-CLAMP-02, upright, 2 off'],
+        ['projects/pcbclamp/part-cradle.jpg', 'PCB-CLAMP-03, cradle, 1 off'],
+        ['projects/pcbclamp/part-edge-finger.jpg', 'PCB-CLAMP-04, edge finger, 4 off'],
+        ['projects/pcbclamp/part-press-plate.jpg', 'PCB-CLAMP-05, press plate, 1 off'],
+        ['projects/pcbclamp/part-knob.jpg', 'PCB-CLAMP-06, knob, 6 off'],
+        ['projects/pcbclamp/part-foam-pad.jpg', 'PCB-CLAMP-07, foam pad, 1 off'],
       ],
     },
     simulations: null,

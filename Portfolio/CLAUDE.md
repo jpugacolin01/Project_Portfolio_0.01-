@@ -12,8 +12,8 @@ Concept 4, "X-ray", from the design canvas:
 - One page, in this order: opening screen, Resume, About me, Projects.
 - Every section has a transition: the model glides to a new place and
   state, a line draws under the section title, and the panels rise in.
-- Each project uses the same five parts: Description, Design requirements
-  & analysis, CAD model, Simulations, PCB design (schematics, routing,
+- Each project uses the same parts: Description, Design requirements
+  & analysis, CAD model, Manufacturing drawings, Simulations, PCB design (schematics, routing,
   3D view). A part with no content is left out.
 
 The 3D model is the "MKVII 90PCD 1.5 Offset" drive, a STEP file Jose
@@ -57,7 +57,7 @@ src/
   index.css                  tokens, shared classes, reveal animations
   data/
     sections.js              section order and the model's state in each
-    projects.js              the projects, five parts each
+    projects.js              the projects, up to six parts each
     resume.js                experience, education, skills, resume PDF path
     profile.js               name, role, location, photo, logo, links
     sanJoseMap.js            generated map paths (city limits, bay, roads) for LocationMap
@@ -132,6 +132,7 @@ missing, so those tabs do not show:
 - Pinball Deluxe: Design requirements & analysis, Simulations
 - NEL-Plant: Design requirements & analysis, Simulations, PCB design
 - PCB Clamp: Simulations; PCB design (none exists)
+- Every project except PCB Clamp: Manufacturing drawings
 - QuBo: everything (only its name and subtitle are known)
 
 Unresolved in the 09HLock text (left out of the site until Jose confirms):
