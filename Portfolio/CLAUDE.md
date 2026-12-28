@@ -131,6 +131,7 @@ missing, so those tabs do not show:
 - AlloyWatch: Simulations, PCB design
 - Pinball Deluxe: Design requirements & analysis, Simulations
 - NEL-Plant: Design requirements & analysis, Simulations, PCB design
+- PCB Clamp: Simulations; PCB design (none exists)
 - QuBo: everything (only its name and subtitle are known)
 
 Unresolved in the 09HLock text (left out of the site until Jose confirms):

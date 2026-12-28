@@ -191,6 +191,43 @@ export const PROJECTS = [
     pcb: null,
   },
   {
+    id: 'pcbclamp',
+    name: 'PCB Clamp',
+    subtitle: 'Rotating Soldering Fixture',
+    status: 'In development',
+    tags: ['Fixture design', '3D printing', 'PETG', 'Assembly drawings'],
+    description: {
+      text: 'A bench fixture that holds a circuit board by its edges and turns it over for soldering. Foam under a press plate keeps the loose components in place, so the board can be flipped with its solder side up. It is designed for 3D printing and bolts together with ten identical M3 screws.',
+      shots: [
+        ['projects/pcbclamp/render.jpg', 'Board clamped, component side up'],
+        ['projects/pcbclamp/flipped.jpg', 'Cradle turned over, solder side up'],
+      ],
+    },
+    requirements: {
+      text: 'The clamp has to accept different board sizes, hold components of different heights, and leave the solder side open to the iron. Four sliding fingers set the board size, four knobs lower the press plate, and two pivot knobs lock the cradle at any angle. The swing is checked against the base with the fingers set for the widest board.',
+      specs: [
+        ['Board size', '75 to 100 × 40 to 60 mm'],
+        ['Rotation', '±180°, locks at any angle'],
+        ['Plate travel', '9 mm'],
+        ['Printed parts', '15, in PETG'],
+      ],
+      shots: [['projects/pcbclamp/adjustment.jpg', 'Adjustment range and cradle swing, sheet 6']],
+    },
+    cad: {
+      text: 'Six printed designs make up the 15 printed parts; the rest is M3 hardware and a foam pad. The four finger screws do two jobs: they lock the fingers and stand up as guide posts for the press plate. A six-sheet drawing set covers the assembly, sections, parts list and build steps.',
+      shots: [
+        ['projects/pcbclamp/exploded.jpg', 'Exploded view, drawn from the CAD model'],
+        ['projects/pcbclamp/general-arrangement.jpg', 'General arrangement, sheet 1'],
+        ['projects/pcbclamp/parts-list.jpg', 'Exploded view and parts list, sheet 2'],
+        ['projects/pcbclamp/sections.jpg', 'Sections and details, sheet 3'],
+        ['projects/pcbclamp/steps-1-4.jpg', 'Assembly steps 1 to 4, sheet 4'],
+        ['projects/pcbclamp/steps-5-8.jpg', 'Assembly steps 5 to 8, sheet 5'],
+      ],
+    },
+    simulations: null,
+    pcb: null,
+  },
+  {
     id: 'qubo',
     name: 'QuBo',
     subtitle: 'Personalized ChatGPT & Claude Agent',
