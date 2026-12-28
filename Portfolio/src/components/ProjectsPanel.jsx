@@ -177,7 +177,7 @@ function Shots({ title, shots }) {
         {columns.map((column, c) => (
           <ul key={c} className="flex min-w-0 flex-1 flex-col gap-4">
             {column.items.map(({ shot: [file, caption], ratio, order }) => (
-              <li key={file} className="animate-swap" style={{ '--i': order + 1 }}>
+              <li key={file} className="animate-swap" style={{ '--i': Math.min(order + 1, 10) }}>
                 <a href={asset(file)} target="_blank" rel="noopener" data-cursor="Open" className="group block">
                   <span className="block overflow-hidden rounded-xl border border-white/15 bg-white">
                     <img
