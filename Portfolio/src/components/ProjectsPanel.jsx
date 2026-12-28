@@ -131,15 +131,35 @@ function Part({ partKey, data }) {
       )}
 
       {partKey === 'pcb' ? (
-        // PCB design runs in order: schematics, then routing, then the 3D view.
+        // PCB design runs in order: schematics, routing, the 3D view, then files to download.
         <>
           <Shots title="Schematics" shots={data.schematics} />
           <Shots title="Routing" shots={data.routing} />
           <Shots title="3D view" shots={data.view3d} />
+          <Files files={data.files} />
         </>
       ) : (
         <Shots shots={data.shots} />
       )}
+    </div>
+  )
+}
+
+/* Links that download a part's design files. */
+function Files({ files }) {
+  if (!files?.length) return null
+  return (
+    <div>
+      <h4 className="label mb-3">Files</h4>
+      <ul className="flex flex-wrap gap-3">
+        {files.map(([file, label]) => (
+          <li key={file}>
+            <a href={asset(file)} download className="pill">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

@@ -14,7 +14,7 @@ Concept 4, "X-ray", from the design canvas:
   state, a line draws under the section title, and the panels rise in.
 - Each project uses the same parts: Description, Design requirements
   & analysis, CAD model, Manufacturing drawings, Simulations, PCB design (schematics, routing,
-  3D view). A part with no content is left out.
+  3D view, files). A part with no content is left out.
 
 The 3D model is the "MKVII 90PCD 1.5 Offset" drive, a STEP file Jose
 downloaded from GrabCAD. It is not his design. Before deploying, check the
@@ -127,14 +127,15 @@ the base plate drops, and the long bolts pull out of the output side.
 
 sRobotics 2.5 replaced sRobotics 2.0 in December 2026. Its pictures and
 drawings (SR25-01 to SR25-11) are drawn from the CAD model; the hand notes
-and the AxisCB v0.1 board are from 2.0. The enclosure is not built yet, and
-the simulations are estimates: keep the text saying so until it is tested.
+are from 2.0. Its PCB (rev C) is a KiCad project; pictures and downloads are
+in `public/projects/srobotics/pcb/`. The enclosure and the board are not
+built yet, and the simulations are estimates: keep the text saying so until
+they are tested.
 
-Text and pictures for the sRobotics notes and board, 09HLock and AlloyWatch come from the
+Text and pictures for the sRobotics notes, 09HLock and AlloyWatch come from the
 previous site (`Portfolio/projects.js` and `Portfolio/assets/`). Still
 missing, so those tabs do not show:
 
-- sRobotics 2.5: its own PCB design (the tab shows the 2.0 board)
 - 09HLock: PCB design (none exists)
 - AlloyWatch: Simulations, PCB design
 - Pinball Deluxe: Design requirements & analysis, Simulations

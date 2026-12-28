@@ -8,7 +8,8 @@
     cad            CAD model: text, pictures
     drawings       Manufacturing drawings: text, one picture per part drawing
     simulations    text, pictures
-    pcb            PCB design: text, then schematics, routing and 3D view
+    pcb            PCB design: text, then schematics, routing, 3D view and
+                   files to download [file in /public, label]
 
   `subtitle` is an optional line under the project's name.
 
@@ -121,8 +122,8 @@ export const PROJECTS = [
     requirements: {
       text: 'Hand-derived equations of motion for the coupled electrical and mechanical DC motor model and the wheeled inverted pendulum, forming the basis of the balance controller. The kinematic diagram puts the same symbols on version 2.5, with the numbers from its CAD model.',
       specs: [
-        ['Controller', 'ESP32-S3'],
-        ['Motor drive', '2× DRV8871 H-bridge'],
+        ['Controller', 'XIAO ESP32S3'],
+        ['Motor drive', 'TB6612FNG dual H-bridge'],
         ['Motors', '2× 12 V, 500 RPM, 25 mm, with encoders'],
         ['Wheels', '65 mm, 198 mm apart'],
         ['Battery', '11.1 V, 2600 mAh Li-ion pack'],
@@ -168,15 +169,35 @@ export const PROJECTS = [
       ],
     },
     pcb: {
-      text: 'The control board from version 2.0, AxisCB v0.1. The board for version 2.5 is still to be designed. A three-sheet KiCad schematic split into power protection, control and sensors, and motor drivers. The board brings out every critical signal (encoders, I²C, motor inputs and battery sense) to labeled test points for bring-up and debugging.',
+      text: 'The control board for version 2.5: two layers, 97 × 50.8 mm, with a mounting hole in each corner. It carries a XIAO ESP32S3 controller, a TB6612FNG dual motor driver, an MCP23017 I/O expander and an MPU6050 tilt sensor, all in sockets. The board has four connectors: one for each motor and its encoder, one for the display, and one for power. The power connector takes the battery and the 5 V that comes back from the separate LM2596 regulator module. The design passes the KiCad rule checks. It has not been built or tested yet.',
       schematics: [
-        ['projects/srobotics/control-sensors.jpg', 'Control and sensors'],
-        ['projects/srobotics/motor-drivers.jpg', 'Motor drivers'],
-        ['projects/srobotics/power-electronics.jpg', 'Power protection'],
-        ['projects/srobotics/prototype-circuit.jpg', 'Prototype circuit block diagram'],
+        ['projects/srobotics/pcb/schematic.jpg', 'Full schematic, rev C'],
+        ['projects/srobotics/pcb/sch-power.jpg', '1. Power in'],
+        ['projects/srobotics/pcb/sch-controller.jpg', '2. Controller, XIAO ESP32S3'],
+        ['projects/srobotics/pcb/sch-motor-driver.jpg', '3. Motor driver, TB6612FNG'],
+        ['projects/srobotics/pcb/sch-io-expander.jpg', '4. I/O expander, MCP23017'],
+        ['projects/srobotics/pcb/sch-tilt-sensor.jpg', '5. Tilt sensor, MPU6050'],
+        ['projects/srobotics/pcb/sch-connectors.jpg', '6. Motor and display connectors'],
       ],
-      routing: [['projects/srobotics/pcb-routing.jpg', 'AxisCB v0.1, two-layer routing']],
-      view3d: [['projects/srobotics/pcb-render.jpg', 'AxisCB v0.1, 3D view']],
+      routing: [
+        ['projects/srobotics/pcb/routing.jpg', 'Routing, front copper (red) and back copper (blue), ground fill hidden'],
+        ['projects/srobotics/pcb/copper-top.jpg', 'Front copper with ground fill'],
+        ['projects/srobotics/pcb/copper-bottom.jpg', 'Back copper with ground fill, seen from the back'],
+      ],
+      view3d: [
+        ['projects/srobotics/pcb/view-front.jpg', '3D view, front'],
+        ['projects/srobotics/pcb/view-side.jpg', '3D view, from the other side'],
+        ['projects/srobotics/pcb/view-top.jpg', 'Component side'],
+        ['projects/srobotics/pcb/view-bottom.jpg', 'Solder side'],
+        ['projects/srobotics/pcb/view-back.jpg', '3D view, back'],
+        ['projects/srobotics/pcb/view-close.jpg', 'Close-up of the parts'],
+      ],
+      files: [
+        ['projects/srobotics/pcb/sRobotics-2.5-board-schematic.pdf', 'Schematic (PDF)'],
+        ['projects/srobotics/pcb/sRobotics-2.5-board-kicad.zip', 'KiCad project (ZIP)'],
+        ['projects/srobotics/pcb/sRobotics-2.5-board-gerbers.zip', 'Gerbers (ZIP)'],
+        ['projects/srobotics/pcb/sRobotics-2.5-board-parts.csv', 'Parts list (CSV)'],
+      ],
     },
   },
   {

@@ -1,0 +1,18 @@
+Reference,Quantity,Part,Order number,Footprint,Note
+"C1,C2",2,220uF 25V,,CP_Radial_D8.0mm_P3.50mm,
+C3,1,100nF,,C_Disc_D5.0mm_W2.5mm_P5.00mm,
+D1,1,1N5817,,D_DO-41_SOD81_P10.16mm_Horizontal,
+J1,1,"Screw terminal, 4-way, 5.0 mm","Phoenix PT 1,5/4-5,0-H or any 5.0 mm 4-way screw terminal","TerminalBlock_Phoenix_PT-1,5-4-5.0-H_1x04_P5.00mm_Horizontal",
+"J4,J5",2,"JST XH header, 6-pin",JST B6B-XH-A,JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,
+J6,1,"JST XH header, 4-pin",JST B4B-XH-A,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,
+R1,1,10k,,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,
+RN1,1,4x10k,Bourns 4605X-101-103LF,R_Array_SIP5,
+U1,1,XIAO ESP32S3,Seeed Studio 113991114,XIAO_ESP32S3,You have it
+U2,1,TB6612FNG module,Teyleten Robot TB6612FNG module,TB6612FNG_Module,You have it
+U3,1,MCP23017-E/SP,Microchip MCP23017-E/SP,DIP-28_W7.62mm_Socket,
+U4,1,MPU6050 GY-521,GY-521 breakout,MPU6050_GY521,You have it
+U1,2,"Female header, 1x7, 2.54 mm",,,Socket for the XIAO
+"U2,U4",3,"Female header, 1x8, 2.54 mm",,,Sockets for the motor driver (2) and tilt sensor (1)
+U3,1,"DIP-28 socket, 7.62 mm wide",,,Socket for the MCP23017
+"J4,J5",2,"JST XH plug, 6-pin, with crimps",XHP-6,,Motor and encoder cables
+J6,1,"JST XH plug, 4-pin, with crimps",XHP-4,,Display cable
