@@ -157,17 +157,16 @@ export const PROJECTS = [
     name: '09HLock',
     subtitle: 'Push-button locking hinge for a fold-down bar',
     status: 'In development',
-    tags: ['SolidWorks', 'Mechanism design', 'ANSYS Mechanical', 'Fatigue analysis', 'Aluminum 6061-T6', 'PA12', 'Cable release'],
+    tags: ['SolidWorks', 'Mechanism design', 'Static stress analysis', 'Aluminum 6061-T6', 'PA12', 'Cable release'],
     description: {
-      text: 'A locking hinge for a bar that folds flat into a floor frame. It locks only when the bar is upright or folded down, 90° apart. It began as a four-part push-button indexing lock and grew into revision D: a mirrored pair of hinges with aluminum cores, steel lock pins and printed covers, released together by one push-and-turn handle. Revision D is a design proposal. It has not been built or proof tested.',
+      text: 'A locking hinge for a bar that folds flat into a floor frame. It locks only when the bar is upright or folded down, 90° apart. Revision D is a mirrored pair of hinges with aluminum cores, steel lock pins and printed covers, released together by one push-and-turn handle. It is a design proposal and has not been built or proof tested.',
       shots: [
         ['projects/hlock/revd-upright.jpg', 'Revision D, bar upright and locked'],
         ['projects/hlock/revd-folded.jpg', 'Revision D, bar folded and locked'],
-        ['projects/hlock/render-full.jpg', 'First concept, exploded assembly view'],
       ],
     },
     requirements: {
-      text: 'The bar must lock at 0° and 90° and nowhere between, and each hinge is checked against 80 lbf·ft. In revision D, four spring-loaded steel pins cross the joint between the housing and the hub. They can only drop in at the two ends of travel. Each part of the load path is checked with only two of the four pins working. One handle pulls a covered cable to each hinge; it has to be pushed in before it turns, and a broken cable leaves the hinge locked. A red ring shows whenever a hinge is not locked. The first concept used a sliding plate with two lugs in place of the pins.',
+      text: 'The bar must lock at 0° and 90° and nowhere between, and each hinge is checked against 80 lbf·ft. In revision D, four spring-loaded steel pins cross the joint between the housing and the hub. They can only drop in at the two ends of travel. Each part of the load path is checked with only two of the four pins working. One handle pulls a covered cable to each hinge; it has to be pushed in before it turns, and a broken cable leaves the hinge locked. A red ring shows whenever a hinge is not locked.',
       specs: [
         ['Lock positions', '0° and 90° only'],
         ['Check load', '80 lbf·ft (108.5 N·m) per hinge'],
@@ -184,17 +183,13 @@ export const PROJECTS = [
       ],
     },
     cad: {
-      text: 'Revision D assembly drawings: the whole bar with its parts list, the hinge in section, the build order, the release, and the arm joints with the base board. The four parts of the first concept follow.',
+      text: 'Revision D assembly drawings: the whole bar with its parts list, the hinge in section, the build order, the release, and the arm joints with the base board.',
       shots: [
         ['projects/hlock/drawings/phb-a-08.jpg', 'PHB-A-08, general assembly and parts list'],
         ['projects/hlock/drawings/phb-a-09.jpg', 'PHB-A-09, hinge section, locked and pressed'],
         ['projects/hlock/drawings/phb-a-10.jpg', 'PHB-A-10, exploded view and assembly order'],
         ['projects/hlock/drawings/phb-a-15.jpg', 'PHB-A-15, release handle and cables'],
         ['projects/hlock/drawings/phb-a-16.jpg', 'PHB-A-16, arm joints, bar ends and base board'],
-        ['projects/hlock/rotating-hub.jpg', 'First concept: rotating hub, RH-001'],
-        ['projects/hlock/locking-plate.jpg', 'First concept: locking plate, LP-001'],
-        ['projects/hlock/fixed-housing.jpg', 'First concept: fixed housing, FH-001'],
-        ['projects/hlock/push-button.jpg', 'First concept: push button, PB-001'],
       ],
     },
     drawings: {
@@ -214,16 +209,12 @@ export const PROJECTS = [
       ],
     },
     simulations: {
-      text: "Revision D parts were checked one at a time with a linear static solver built into the CAD tool, not ANSYS. With 80 lbf·ft carried by only two of the four pins, the hub has an estimated factor of 2.0 on yield and the housing core 4.4. These are estimates, not working loads, and they leave out impact, wear and fatigue. The first concept's hub was studied in ANSYS Mechanical with four linked load cases covering the locking lugs and the hard stops, followed by strain-life fatigue tools.",
+      text: "Revision D parts were checked one at a time with a linear static solver built into the CAD tool. With 80 lbf·ft carried by only two of the four pins, the hub has an estimated factor of 2.0 on yield and the housing core 4.4. These are estimates, not working loads, and they leave out impact, wear and fatigue.",
       shots: [
         ['projects/hlock/revd-fea-hub.jpg', 'Revision D hub, only two pins carrying the load'],
         ['projects/hlock/revd-fea-housing.jpg', 'Revision D housing core, only two pins carrying the load'],
         ['projects/hlock/revd-fea-button.jpg', 'Revision D push button, cable pulled hard'],
         ['projects/hlock/revd-fea-lid.jpg', 'Revision D release lid, handle forced without pushing'],
-        ['projects/hlock/fatigue-block-diagram.jpg', 'First concept, ANSYS: four linked load cases'],
-        ['projects/hlock/ansys-sim-01.jpg', 'First concept, ANSYS: contact setup, plate lugs to hub pockets'],
-        ['projects/hlock/s90-hardstop.jpg', 'First concept, ANSYS: hard stop at 90°, von Mises stress'],
-        ['projects/hlock/ansys-sim-02.jpg', 'First concept, ANSYS: hard stop at 90°, fatigue safety factor'],
       ],
     },
     pcb: null,
