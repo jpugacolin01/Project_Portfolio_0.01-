@@ -70,6 +70,7 @@ src/
     usePageProgress.js       how far each section has scrolled in
     useReveal.js             plays an entrance once when an element is seen
     useImageRatios.js        measures picture shapes so project pictures pack without gaps
+                             (PCB design uses even rows of two; an odd first picture is full width)
     useMediaQuery.js         true while a CSS media query matches
     useSmoothScroll.js       Lenis; returns scrollTo()
     usePrefersReducedMotion.js
