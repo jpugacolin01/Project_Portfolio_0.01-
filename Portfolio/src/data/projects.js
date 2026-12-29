@@ -384,11 +384,58 @@ export const PROJECTS = [
     name: 'QuBo',
     subtitle: 'Personalized ChatGPT & Claude Agent',
     status: 'In development',
-    tags: [],
-    description: null, // nothing supplied yet: the page shows "details to be added"
-    requirements: null,
-    cad: null,
-    simulations: null,
-    pcb: null,
+    tags: ['3D printing', 'ESP32-P4', 'Round touch display', 'Enclosure design', 'Airflow and heat study'],
+    description: {
+      text: 'A desk device for talking to an AI assistant. A round touch screen sits in a square housing that leans back 15 degrees on a weighted stand. It has two microphones, a rear speaker, and a camera with a sliding privacy shutter. A clear back cover shows the wiring, and labels on the frame name each connection. The enclosure design is complete in CAD. It has not been built yet, and the software is still to come.',
+      shots: [
+        ['projects/qubo/render.jpg', 'QuBo, front'],
+        ['projects/qubo/render-back.jpg', 'QuBo, back: clear cover, labelled frame and speaker grille'],
+      ],
+    },
+    requirements: {
+      text: 'QuBo has to hear a voice across a desk, answer aloud, show a calendar and alerts, and see the desk only when its owner allows it. Every connection has to stay visible and reachable. The stand has to hold the device steady when the screen is tapped, so steel washers sit in its base, behind the screen. By calculation it stays put under a 5 N poke at the top edge and tips at about 6 N.',
+      specs: [
+        ['Controller', 'ESP32-P4 board with Wi-Fi 6'],
+        ['Display', '3.4 inch round touch'],
+        ['Camera', 'OV5647, with an 8 mm sliding shutter'],
+        ['Speaker', '40 mm, 8 Ω, facing back'],
+        ['Power', 'USB-C, 5 V'],
+        ['Printed parts', '8, in PLA and PETG'],
+        ['Back cover', '2 mm clear acrylic, laser cut'],
+        ['Size and mass', '154 × 210 × 178 mm, about 0.9 kg (estimate)'],
+      ],
+      shots: [['projects/qubo/drawings/qb-12.jpg', 'QB-12, section and labelled wiring']],
+    },
+    cad: {
+      text: 'Eight printed parts and one laser-cut cover, held together with 18 screws. The screen drops in from behind against a lip, and a clamp ring holds it by its edge, clear of the circuit board. The speaker has its own closed cup, which keeps its sound away from the microphones. The camera, spacer, shutter and cover come out of the front as one unit. Connector positions on the board are scaled from photos and need checking against the real one.',
+      shots: [
+        ['projects/qubo/exploded.jpg', 'Exploded view, drawn from the CAD model'],
+        ['projects/qubo/drawings/qb-10.jpg', 'QB-10, general assembly'],
+        ['projects/qubo/drawings/qb-11.jpg', 'QB-11, exploded view and parts list'],
+      ],
+    },
+    drawings: {
+      text: 'One drawing for each part that is printed or cut, with material, print settings and hole sizes. Three assembly sheets are under Design requirements and CAD model.',
+      shots: [
+        ['projects/qubo/drawings/qb-01.jpg', 'QB-01, housing, 1 off'],
+        ['projects/qubo/drawings/qb-02.jpg', 'QB-02, back frame, 1 off'],
+        ['projects/qubo/drawings/qb-03.jpg', 'QB-03, stand, 1 off'],
+        ['projects/qubo/drawings/qb-04.jpg', 'QB-04, screen clamp ring, 1 off'],
+        ['projects/qubo/drawings/qb-05.jpg', 'QB-05, camera cover, 1 off'],
+        ['projects/qubo/drawings/qb-06.jpg', 'QB-06, privacy shutter, 1 off'],
+        ['projects/qubo/drawings/qb-07.jpg', 'QB-07, camera spacer, 1 off'],
+        ['projects/qubo/drawings/qb-08.jpg', 'QB-08, speaker cup, 1 off'],
+        ['projects/qubo/drawings/qb-09.jpg', 'QB-09, clear back cover, 1 off'],
+      ],
+    },
+    simulations: {
+      text: "A 3D airflow and heat model of the closed device in a 25 °C room, with no fan. The board's power is assumed: 4 W for normal use and 6 W as the worst case. At 4 W the glass reaches about 54 °C, the circuit board 57 °C and the printed plastic 45 °C. At 6 W they reach about 67, 72 and 54 °C, which is close to where PLA softens. Most of the heat leaves through the glass, so dimming the screen should help more than extra vents: closing the slots adds under 2 °C. The estimate points to no fan for normal use, and PETG for the housing. A fan has not been modelled. Nothing has been measured on a real device yet.",
+      shots: [
+        ['projects/qubo/sim-airflow.jpg', 'Heat and airflow with no fan, 6 W worst case'],
+        ['projects/qubo/sim-faces.jpg', 'Front face and circuit board, 6 W worst case'],
+        ['projects/qubo/sim-cases.jpg', 'Hottest spots at 4 W and 6 W, and with a cover that has no slots'],
+      ],
+    },
+    pcb: null, // it uses a ready-made board
   },
 ]

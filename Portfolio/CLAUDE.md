@@ -133,6 +133,12 @@ in `public/projects/srobotics/pcb/`. The enclosure and the board are not
 built yet, and the simulations are estimates: keep the text saying so until
 they are tested.
 
+QuBo's pictures and drawings (QB-01 to QB-12) are drawn from its CAD model,
+and the heat pictures come from a computer estimate with assumed power. It is
+not built yet: keep the text saying so until it is built and measured. The
+print, STEP and drawing files are in Jose's Google Drive, Design
+Projects/QuBo.
+
 Text and pictures for the sRobotics notes, 09HLock and AlloyWatch come from the
 previous site (`Portfolio/projects.js` and `Portfolio/assets/`). Still
 missing, so those tabs do not show:
@@ -142,8 +148,8 @@ missing, so those tabs do not show:
 - Pinball Deluxe: Design requirements & analysis, Simulations
 - NEL-Plant: Design requirements & analysis, Simulations
 - PCB Clamp: Simulations; PCB design (none exists)
-- Pinball Deluxe, AlloyWatch and QuBo: Manufacturing drawings
-- QuBo: everything (only its name and subtitle are known)
+- Pinball Deluxe and AlloyWatch: Manufacturing drawings
+- QuBo: PCB design (none exists, it uses a ready-made board)
 
 Unresolved in the 09HLock text (left out of the site until Jose confirms):
 the applied torque (81.35 N·m on the old site, 80 lbf·ft on the resume),
