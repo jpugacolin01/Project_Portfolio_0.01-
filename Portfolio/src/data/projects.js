@@ -429,7 +429,7 @@ export const PROJECTS = [
       ],
     },
     simulations: {
-      text: "A 3D airflow and heat model of the closed device in a 25 °C room, with no fan. The board's power is assumed: 4 W for normal use and 6 W as the worst case. At 4 W the glass reaches about 54 °C, the circuit board 57 °C and the printed plastic 45 °C. At 6 W they reach about 67, 72 and 54 °C, which is close to where PLA softens. Most of the heat leaves through the glass, so dimming the screen should help more than extra vents: closing the slots adds under 2 °C. The estimate points to no fan for normal use, and PETG for the housing. A fan has not been modelled. Nothing has been measured on a real device yet.",
+      text: "A 3D airflow and heat model of the closed device in a 25 °C room, with no fan. The board's power is assumed: 4 W for normal use and 6 W as the worst case. At 4 W the glass reaches about 54 °C, the circuit board 57 °C and the printed plastic 45 °C. At 6 W they reach about 67, 72 and 54 °C. PLA softens at about 55 °C, so the housing is printed in PETG. Most of the heat leaves through the glass, so dimming the screen should help more than extra vents: closing the slots adds under 2 °C. The estimate points to no fan for normal use. A fan has not been modelled. Nothing has been measured on a real device yet.",
       shots: [
         ['projects/qubo/sim-airflow.jpg', 'Heat and airflow with no fan, 6 W worst case'],
         ['projects/qubo/sim-faces.jpg', 'Front face and circuit board, 6 W worst case'],
