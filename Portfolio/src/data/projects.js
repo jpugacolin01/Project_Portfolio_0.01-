@@ -44,7 +44,7 @@ export const PROJECTS = [
     },
     requirements: null,
     cad: {
-      text: 'The full RevC SolidWorks assembly: frame, panels and a hinged door with magnetic catches; the gantry with its TR8x8 lead screw and MGN12 rail; the rain bars and tubing; and the side pod that holds the Raspberry Pi, Nucleo and pump above a slim water tank. Eight assembly drawings cover the subsystems, each with an exploded view and parts list.',
+      text: 'The full RevC SolidWorks assembly: frame, panels and a hinged door with magnetic catches; the gantry with its TR8x8 lead screw and MGN12 rail; the two rain bars, whose rounded bracket screws under the camera mount, with rounded end caps that turn the water in a smooth bend; every wire run singly to its connector; and the side pod that holds the Raspberry Pi, Nucleo and pump above a slim water tank. Eight assembly drawings cover the subsystems, each with an exploded view and parts list.',
       shots: [
         ['projects/nelplant/exploded.jpg', 'RevC exploded view, drawn from the CAD assembly'],
         ['projects/nelplant/assembled.jpg', 'RevC assembled view, drawn from the CAD assembly'],
@@ -59,7 +59,7 @@ export const PROJECTS = [
       ],
     },
     drawings: {
-      text: 'One drawing for each of the 41 printed designs, grouped by subsystem: gantry drive (100), camera unit (200), rain bar unit (300), water supply (400), electronics pod (500), front door (600), planter (700), and frame and wiring (800). Each sheet has three views, a section, dimensions from one datum corner and a table of holes, with material, print settings and tolerances. Open a drawing to see it full size.',
+      text: 'One drawing for each of the 41 printed designs, grouped by subsystem: gantry drive (100), camera unit (200), rain bar unit (300), water supply (400), electronics pod (500), front door (600), planter (700), and frame and wiring (800). Every feature is dimensioned from the CAD model, with sections where the inside matters, hole callouts, material, print settings and tolerances. Open a drawing to see it full size.',
       shots: [
         ['projects/nelplant/drawings/nel-101.jpg', 'NEL-101, motor bracket, 1 off'],
         ['projects/nelplant/drawings/nel-102.jpg', 'NEL-102, end bracket, 1 off'],
