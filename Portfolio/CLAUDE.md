@@ -129,7 +129,8 @@ the base plate drops, and the long bolts pull out of the output side.
 sRobotics 2.5 replaced sRobotics 2.0 in December 2026. Its pictures and
 drawings (SR25-01 to SR25-11) are drawn from the CAD model; the hand notes
 are from 2.0. Its PCB (rev C) is a KiCad project; pictures and downloads are
-in `public/projects/srobotics/pcb/`. The enclosure and the board are not
+in `public/projects/srobotics/pcb/`. `prototype-top.jpg` there is a top view of the
+hand-wired prototype board, drawn from its CAD model. The enclosure and the board are not
 built yet, and the simulations are estimates: keep the text saying so until
 they are tested.
 

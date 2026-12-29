@@ -8,7 +8,7 @@
     cad            CAD model: text, pictures
     drawings       Manufacturing drawings: text, one picture per part drawing
     simulations    text, pictures
-    pcb            PCB design: text, then schematics, routing, 3D view and
+    pcb            PCB design: text, then schematics, routing, 3D view, prototype and
                    files to download [file in /public, label]
 
   `subtitle` is an optional line under the project's name.
@@ -191,6 +191,9 @@ export const PROJECTS = [
         ['projects/srobotics/pcb/view-bottom.jpg', 'Solder side'],
         ['projects/srobotics/pcb/view-back.jpg', '3D view, back'],
         ['projects/srobotics/pcb/view-close.jpg', 'Close-up of the parts'],
+      ],
+      prototype: [
+        ['projects/srobotics/pcb/prototype-top.jpg', 'Prototype wiring on an Adafruit half-size Perma-Proto board, top view. CAD model, not built yet'],
       ],
       files: [
         ['projects/srobotics/pcb/sRobotics-2.5-board-schematic.pdf', 'Schematic (PDF)'],

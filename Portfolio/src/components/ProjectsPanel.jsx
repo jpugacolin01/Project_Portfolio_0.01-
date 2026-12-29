@@ -131,11 +131,12 @@ function Part({ partKey, data }) {
       )}
 
       {partKey === 'pcb' ? (
-        // PCB design runs in order: schematics, routing, the 3D view, then files to download.
+        // PCB design runs in order: schematics, routing, the 3D view, the hand-wired prototype, then files to download.
         <>
           <Shots title="Schematics" shots={data.schematics} rows />
           <Shots title="Routing" shots={data.routing} rows />
           <Shots title="3D view" shots={data.view3d} rows />
+          <Shots title="Prototype board" shots={data.prototype} rows />
           <Files files={data.files} />
         </>
       ) : (
