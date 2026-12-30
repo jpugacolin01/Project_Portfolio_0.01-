@@ -13,7 +13,7 @@ Concept 4, "X-ray", from the design canvas:
 - Every section has a transition: the model glides to a new place and
   state, a line draws under the section title, and the panels rise in.
 - Each project uses the same parts: Description, Design requirements
-  & analysis, CAD model, Manufacturing drawings, Simulations, PCB design (schematics, routing,
+  & analysis, CAD model, Manufacturing drawings, Assembly guide (video and step sheets), Simulations, PCB design (schematics, routing,
   3D view, files). A part with no content is left out.
 
 The 3D model is the "MKVII 90PCD 1.5 Offset" drive, a STEP file Jose

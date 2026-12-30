@@ -7,6 +7,7 @@
                    pictures
     cad            CAD model: text, pictures
     drawings       Manufacturing drawings: text, one picture per part drawing
+    assembly       Assembly guide: text, a video { file, poster, caption }, one picture per sheet
     simulations    text, pictures
     pcb            PCB design: text, then schematics, routing, 3D view, prototype and
                    files to download [file in /public, label]
@@ -24,6 +25,7 @@ export const PARTS = [
   { key: 'requirements', label: 'Design requirements & analysis' },
   { key: 'cad', label: 'CAD model' },
   { key: 'drawings', label: 'Manufacturing drawings' },
+  { key: 'assembly', label: 'Assembly guide' },
   { key: 'simulations', label: 'Simulations' },
   { key: 'pcb', label: 'PCB design' },
 ]
@@ -102,6 +104,31 @@ export const PROJECTS = [
         ['projects/nelplant/drawings/nel-803.jpg', 'NEL-803, 2020 cable clip, 2 off'],
         ['projects/nelplant/drawings/nel-804.jpg', 'NEL-804, slot cable clip, 12 off'],
         ['projects/nelplant/drawings/nel-805.jpg', 'NEL-805, stick-on cable clip, 2 off'],
+      ],
+    },
+    assembly: {
+      text: 'How the station goes together, in 26 steps: the frame, the gantry mechanism, the electronics enclosure and the final assembly. Each step shows the parts apart, a parts list with drawing numbers, and the finished result with its setting dimensions. The build order was worked out on the RevC CAD model, and the animation follows the same steps. The electronics enclosure has not been built yet.',
+      video: {
+        file: 'projects/nelplant/assembly/build.mp4',
+        poster: 'projects/nelplant/assembly/build-poster.jpg',
+        caption: 'Build animation, 2 min 8 s, no sound, rendered from the CAD model',
+      },
+      shots: [
+        ['projects/nelplant/assembly/nel-900.jpg', 'NEL-900, overview, steps and fasteners'],
+        ['projects/nelplant/assembly/nel-901.jpg', 'NEL-901, steps 1 and 2, bottom frame and posts'],
+        ['projects/nelplant/assembly/nel-902.jpg', 'NEL-902, steps 3 and 4, base plate and top frame'],
+        ['projects/nelplant/assembly/nel-903.jpg', 'NEL-903, steps 5 and 6, gantry bars and linear rail'],
+        ['projects/nelplant/assembly/nel-904.jpg', 'NEL-904, steps 7 and 8, carriage and lead screw'],
+        ['projects/nelplant/assembly/nel-905.jpg', 'NEL-905, steps 9 and 10, motor and limit switches'],
+        ['projects/nelplant/assembly/nel-906.jpg', 'NEL-906, steps 11 and 12, gantry into the frame, camera unit'],
+        ['projects/nelplant/assembly/nel-907.jpg', 'NEL-907, step 13, rain bar unit'],
+        ['projects/nelplant/assembly/nel-908.jpg', 'NEL-908, steps 14 and 15, electronics tray and power switch'],
+        ['projects/nelplant/assembly/nel-909.jpg', 'NEL-909, steps 16 and 17, side panel, Nucleo and pump'],
+        ['projects/nelplant/assembly/nel-910.jpg', 'NEL-910, steps 18 and 19, controller board and wires'],
+        ['projects/nelplant/assembly/nel-911.jpg', 'NEL-911, steps 20 and 21, Raspberry Pi and lid'],
+        ['projects/nelplant/assembly/nel-912.jpg', 'NEL-912, step 22, enclosure onto the frame'],
+        ['projects/nelplant/assembly/nel-913.jpg', 'NEL-913, steps 23 and 24, panels, wires and planter'],
+        ['projects/nelplant/assembly/nel-914.jpg', 'NEL-914, steps 25 and 26, water tank, top panel and door'],
       ],
     },
     simulations: null,

@@ -11,7 +11,7 @@ import { Lock } from './ui/icons.jsx'
 /*
   The Projects section. Pick a project on the left; its parts
   (Description, Design requirements & analysis, CAD model, Manufacturing
-  drawings, Simulations, PCB design) are tabs on the right. A part a project has nothing for is
+  drawings, Assembly guide, Simulations, PCB design) are tabs on the right. A part a project has nothing for is
   left out. Everything comes from data/projects.js.
 
   Changing project or tab remounts the content (the `key` below), which
@@ -130,6 +130,8 @@ function Part({ partKey, data }) {
         </dl>
       )}
 
+      {data.video && <Video video={data.video} />}
+
       {partKey === 'pcb' ? (
         // PCB design runs in order: schematics, routing, the 3D view, the hand-wired prototype, then files to download.
         <>
@@ -143,6 +145,25 @@ function Part({ partKey, data }) {
         <Shots shots={data.shots} />
       )}
     </div>
+  )
+}
+
+/* A video with its caption. It only downloads when a visitor presses play. */
+function Video({ video }) {
+  return (
+    <figure>
+      <video
+        src={asset(video.file)}
+        poster={asset(video.poster)}
+        aria-label={video.caption}
+        controls
+        muted
+        playsInline
+        preload="none"
+        className="aspect-video w-full rounded-xl border border-white/15 bg-black"
+      />
+      <figcaption className="mt-2 text-sm text-soft">{video.caption}</figcaption>
+    </figure>
   )
 }
 
