@@ -109,9 +109,9 @@ export const PROJECTS = [
     assembly: {
       text: 'How the station goes together, in 26 steps: the frame, the gantry mechanism, the electronics enclosure and the final assembly. Each step shows the parts apart, a parts list with drawing numbers, and the finished result with its setting dimensions. The build order was worked out on the RevC CAD model, and the animation follows the same steps. The electronics enclosure has not been built yet.',
       video: {
-        file: 'projects/nelplant/assembly/build.mp4',
-        poster: 'projects/nelplant/assembly/build-poster.jpg',
-        caption: 'Build animation, 2 min 8 s, no sound, rendered from the CAD model',
+        file: 'projects/nelplant/assembly/build-v2.mp4',
+        poster: 'projects/nelplant/assembly/build-v2-poster.jpg',
+        caption: 'Build animation with the screws labeled, 6 min 18 s, with music, rendered from the CAD model',
       },
       shots: [
         ['projects/nelplant/assembly/nel-900.jpg', 'NEL-900, overview, steps and fasteners'],

@@ -157,7 +157,6 @@ function Video({ video }) {
         poster={asset(video.poster)}
         aria-label={video.caption}
         controls
-        muted
         playsInline
         preload="none"
         className="aspect-video w-full rounded-xl border border-white/15 bg-black"
